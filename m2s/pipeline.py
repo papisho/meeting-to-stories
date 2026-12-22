@@ -1,12 +1,13 @@
 """Runs the whole thing: transcript + backlog in, Review workbook out."""
 
 import json
+import re
 from pathlib import Path
 
 from .evaluate import evaluate, to_markdown
 from .extract import extract_items, gate, why_not
 from .lint import lint_proposals
-from .match import StoryIndex
+from .match import StoryIndex, tokenize
 from .merge import merge_proposals
 from .parse import load_transcript
 from .propose import propose_for_item
@@ -65,8 +66,7 @@ def run_pipeline(llm, transcript, stories_path, out_dir, attendees=None, answer_
     followups = [{"summary": q, "speaker": "Agent", "side": f"while drafting {p['change_id']}",
                   "time": p["time"], "quote": p["quote"], "change_id": p["change_id"]}
                  for p in changes for q in p.get("open_questions", [])]
-    seen = set()
-    followups = [f for f in followups if not (f["summary"].lower() in seen or seen.add(f["summary"].lower()))]
+    followups = dedupe_questions(followups)
     log(f"4-6. Proposed {len(changes)} changes ({sum(p['action'] == 'new' for p in changes)} new, "
         f"{sum(p['action'] == 'update' for p in changes)} updates), {len(no_change)} no change, "
         f"{len(followups)} follow-up questions")
@@ -90,3 +90,22 @@ def run_pipeline(llm, transcript, stories_path, out_dir, attendees=None, answer_
         log(f"   Score: caught {s['caught']}/{s['expected']}, traps avoided {s['traps_avoided']}/{s['traps']}, "
             f"extras {s['extras']}, dropped by quote check {s['dropped_by_quote_check']}  ({out_dir / 'eval.md'})")
     return run, result
+
+
+def dedupe_questions(questions, threshold=0.6):
+    """Drop follow-up questions that ask the same thing as an earlier one.
+
+    Merging two proposals can carry over two wordings of one question, e.g. "How should a
+    rehire's old account be identified (for example, by Employee ID or previous username)?"
+    and the same question with "(for example, by a previous username or an ID number)".
+    The examples in brackets are left out of the comparison, and questions whose remaining
+    words overlap by 60% or more count as the same.
+    """
+    kept, keys = [], []
+    for q in questions:
+        key = set(tokenize(re.sub(r"\([^)]*\)", " ", q["summary"])))
+        if any(key == k or len(key & k) / max(len(key | k), 1) >= threshold for k in keys):
+            continue
+        kept.append(q)
+        keys.append(key)
+    return kept

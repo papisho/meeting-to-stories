@@ -39,7 +39,7 @@ I ran it live 3 times on the test meeting with claude-sonnet-5-6. Each run fixed
 |---|---|---|---|---|---|
 | v1 | 10 / 10 | 5 / 5 | 2 | not tracked yet | first live run |
 | v2 | 10 / 10 | 5 / 5 | 1 | 2 | merge step for new stories, stricter acceptance criteria rules, follow-up questions go to their own sheet |
-| v3 | 10 / 10 | 5 / 5 | **0** | 5 | merge step also covers updates, `apply` blocks two changes to the same story |
+| v3 | 10 / 10 | 5 / 5 | **0** | 4 | merge step also covers updates, `apply` blocks two changes to the same story |
 
 No quote was ever dropped by the quote check in a live run, but the tests plant a fake one to make sure it would be.
 
@@ -48,7 +48,7 @@ What the reviews found, and what I did about it:
 - **v1 split one change into two stories.** The customer came back to rehires and the dashboard later in the meeting, so the agent wrote 2 stories for each. I added a merge step: one Claude call groups proposals that are the same work, and code checks the ids and keeps every quote as evidence.
 - **v1's duplicate warnings were noise.** It flagged 13 unrelated "Add ... variable" stories, because they share template words. The check now ignores those words.
 - **v1 wrote "3 days" when the meeting said "3 business days".** The story checker now flags days without "business" or "calendar".
-- **v2 overcorrected on questions.** Telling the agent to ask instead of guess gave 33 follow-up questions, which nobody would read. Capped it at 2 real blockers per story; v2 ended with 2.
+- **v2 overcorrected on questions.** Telling the agent to ask instead of guess gave far too many follow-up questions, which nobody would read. Capped it at 2 real blockers per story; v2 ended with 2.
 - **v2 had a worse bug: two updates to the same story.** Approving both meant the second silently undid the first. The merge step now covers updates too, and `apply` refuses to write if two approved changes hit one story. That's a code rule, so it holds even if the model misses the duplicate.
 
 The score stayed 10/10 the whole time; the improvements were in what a reviewer has to clean up. That's the part a score on a test meeting doesn't show, which is why every run also got a read-through of the actual stories.

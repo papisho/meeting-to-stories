@@ -69,7 +69,12 @@ def lint_proposals(proposals, stories):
                 "description": p["changes"].get("description", cur["Description"]),
                 "acceptance_criteria": p["changes"].get("acceptance_criteria", cur["Acceptance criteria"]),
             }
-            warnings += check_story(merged)
+            # Warnings the current story already has aren't caused by this update; rule 8 says
+            # keep the existing wording, so they're labelled instead of blamed on the change.
+            before = set(check_story({"short_description": cur["Short description"], "description": cur["Description"],
+                                      "acceptance_criteria": cur["Acceptance criteria"]}))
+            warnings += [w if w not in before else f"Already in the current story, not caused by this change: {w}"
+                         for w in check_story(merged)]
             if targets[p["target_story"]] > 1:
                 warnings.append(f"Another proposal also changes {p['target_story']}; review them together")
         p["warnings"] = warnings

@@ -1,6 +1,6 @@
 {
-  "transcript": "/workspaces/meeting-to-stories/data/transcript.vtt",
-  "stories": "/workspaces/meeting-to-stories/data/stories.xlsx",
+  "transcript": "data/transcript.vtt",
+  "stories": "data/stories.xlsx",
   "model": "claude-sonnet-5-6",
   "items": [
     {
@@ -429,7 +429,7 @@
       "flags": [],
       "change_id": "CHG-05",
       "warnings": [
-        "Doesn't name any ServiceNow artifact (catalog item, variable, role, flow, table...)"
+        "Already in the current story, not caused by this change: Doesn't name any ServiceNow artifact (catalog item, variable, role, flow, table...)"
       ]
     },
     {
@@ -666,14 +666,6 @@
     },
     {
       "summary": "How should a rehire's old account be identified (for example, by Employee ID or previous username)?",
-      "speaker": "Agent",
-      "side": "while drafting CHG-06",
-      "time": "00:04:16",
-      "quote": "We'd need a rehire field on the form so the flow can branch.",
-      "change_id": "CHG-06"
-    },
-    {
-      "summary": "How should a rehire's old account be identified (for example, by a previous username or an ID number)?",
       "speaker": "Agent",
       "side": "while drafting CHG-06",
       "time": "00:04:16",

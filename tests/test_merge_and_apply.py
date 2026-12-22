@@ -163,3 +163,32 @@ def test_rule8_flags_rewrites_the_meeting_does_not_explain():
     # rewritten with words nobody said: flagged, not blocked
     f = flags({"description": "As a people operations partner, I want a branded greeting campaign, so that engagement improves."})
     assert len(f) == 1 and "description" in f[0] and "rule 8" in f[0]
+
+
+def test_followups_drop_rewordings_of_the_same_question():
+    from m2s.pipeline import dedupe_questions
+    qs = [{"summary": s} for s in [
+        "How should a rehire's old account be identified (for example, by Employee ID or previous username)?",
+        "How should a rehire's old account be identified (for example, by a previous username or an ID number)?",
+        "How should ServiceNow identify the department chair for a faculty hire?",
+        "Which ServiceNow group or role identifies the members of the HR onboarding team?",
+        "How should ServiceNow know that the standard model is out of stock?",
+    ]]
+    kept = [q["summary"] for q in dedupe_questions(qs)]
+    assert len(kept) == 4 and kept[0] == qs[0]["summary"] and qs[1]["summary"] not in kept
+
+
+def test_update_warnings_already_in_the_current_story_are_labelled():
+    from m2s.lint import lint_proposals
+    cur = BY_NUM[ACCOUNT]  # names no ServiceNow artifact before any change
+    p = proposal("update", "C029", "We want that two business days before the start date", "Account timing", ACCOUNT,
+                 {"acceptance_criteria": ["The network account is created 2 business days before the start date, disabled.",
+                                          "The account is enabled on the morning of the start date."]})
+    p["change_id"] = "CHG-01"
+    lint_proposals([p], STORIES)
+    assert p["warnings"] and all(w.startswith("Already in the current story") for w in p["warnings"]), p["warnings"]
+    # a warning the change itself introduces is not labelled
+    p2 = proposal("update", "C029", "q", "s", ACCOUNT, {"acceptance_criteria": ["Fast", "Make it easy for everyone"]})
+    p2["change_id"] = "CHG-02"
+    lint_proposals([p2], STORIES)
+    assert any(w.startswith("AC 1 is too short") for w in p2["warnings"])
