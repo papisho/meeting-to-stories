@@ -1,8 +1,8 @@
 """Step 4b (Claude): shortlist related stories using a compact backlog index.
 
 Keyword search alone misses stories that use different words. In our test data,
-"department chair approval for faculty" ranks the "Manager approval for new hire requests"
-story 14th, because 'approval' and 'manager' appear all over the backlog.
+"department chair approval for faculty hires after the manager" ranks the "Manager approval
+for new hire requests" story 13th, because 'approval' and 'manager' appear all over the backlog.
 
 So we also give Claude a one-line-per-story index (number | epic | short description) and
 ask it, in ONE call for all items, which stories each item probably touches. That's about
