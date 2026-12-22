@@ -1,7 +1,0 @@
-{
-  "model": "claude-sonnet-5-6",
-  "tool": "group_duplicate_stories",
-  "output": {
-    "groups": []
-  }
-}
