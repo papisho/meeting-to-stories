@@ -1,0 +1,22 @@
+{
+  "Jordan Lee": {
+    "side": "consultant",
+    "title": "Engagement lead"
+  },
+  "Priya Shah": {
+    "side": "consultant",
+    "title": "ServiceNow developer"
+  },
+  "Maria Gonzalez": {
+    "side": "customer",
+    "title": "IT Service Manager, KVU"
+  },
+  "Dev Patel": {
+    "side": "customer",
+    "title": "HR Onboarding Lead, KVU"
+  },
+  "Sam Okafor": {
+    "side": "customer",
+    "title": "Desktop Support Lead, KVU"
+  }
+}

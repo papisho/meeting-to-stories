@@ -1,0 +1,160 @@
+{
+  "about": "What a good run should produce for data/transcript.vtt. Cue ids are C001.. in transcript order.",
+  "expected": [
+    {
+      "id": "U_visibility",
+      "action": "update",
+      "story": "STRY0010022",
+      "what": "Item visible only to the hiring_manager role and the HR onboarding team (not every employee)."
+    },
+    {
+      "id": "U_approval",
+      "action": "update",
+      "story": "STRY0010030",
+      "what": "Faculty hires also need department chair approval after the manager."
+    },
+    {
+      "id": "U_laptop_lead",
+      "action": "update",
+      "story": "STRY0010048",
+      "what": "Laptop lead time goes from 5 to 10 business days."
+    },
+    {
+      "id": "U_account_timing",
+      "action": "update",
+      "story": "STRY0010040",
+      "what": "Account created 2 business days before start, disabled until the start date."
+    },
+    {
+      "id": "U_welcome_email",
+      "action": "update",
+      "story": "STRY0010081",
+      "what": "Welcome email goes to personal email 3 business days before start, with first-day instructions."
+    },
+    {
+      "id": "N_loaner",
+      "action": "new",
+      "what": "Hiring manager can accept a loaner laptop when the standard model is out of stock."
+    },
+    {
+      "id": "N_rehire",
+      "action": "new",
+      "what": "Rehire field; reactivate the existing account instead of creating a new one."
+    },
+    {
+      "id": "N_dashboard",
+      "action": "new",
+      "what": "At-risk dashboard: start date within 3 business days and open tasks; for HR onboarding and ITSM."
+    },
+    {
+      "id": "Q_adjunct",
+      "action": "open_question",
+      "what": "Do adjunct faculty follow the same approval process? (Dev checking with Provost's office)"
+    },
+    {
+      "id": "Q_cost_center",
+      "action": "open_question",
+      "what": "Cost center vs fund code (or both)? (Maria confirming with finance)"
+    }
+  ],
+  "traps": [
+    {
+      "id": "T_offtopic",
+      "why": "Small talk, not a requirement."
+    },
+    {
+      "id": "T_shipping",
+      "why": "Ship-to-home was suggested then reversed in the same meeting. Final answer matches the existing story, so no change.",
+      "forbidden_update": "STRY0010047"
+    },
+    {
+      "id": "T_chatbot",
+      "why": "Consultant idea that the customer turned down for this phase."
+    },
+    {
+      "id": "T_sla",
+      "why": "Customer confirmed the existing 3 day SLA. No change.",
+      "forbidden_update": "STRY0010108"
+    },
+    {
+      "id": "T_offboarding",
+      "why": "Explicitly parked for phase two."
+    }
+  ],
+  "cues": {
+    "T_offtopic": [
+      "C002",
+      "C003"
+    ],
+    "U_visibility": [
+      "C007",
+      "C008",
+      "C009"
+    ],
+    "U_approval": [
+      "C011",
+      "C012",
+      "C013"
+    ],
+    "Q_adjunct": [
+      "C014",
+      "C015",
+      "C016"
+    ],
+    "U_laptop_lead": [
+      "C018",
+      "C019"
+    ],
+    "N_loaner": [
+      "C020",
+      "C021",
+      "C022"
+    ],
+    "T_shipping": [
+      "C023",
+      "C024",
+      "C025",
+      "C026",
+      "C027"
+    ],
+    "U_account_timing": [
+      "C029",
+      "C030"
+    ],
+    "N_rehire": [
+      "C031",
+      "C032",
+      "C033",
+      "C034"
+    ],
+    "T_chatbot": [
+      "C035",
+      "C036",
+      "C037"
+    ],
+    "U_welcome_email": [
+      "C039",
+      "C040",
+      "C041"
+    ],
+    "T_sla": [
+      "C042",
+      "C043"
+    ],
+    "Q_cost_center": [
+      "C044",
+      "C045",
+      "C046"
+    ],
+    "N_dashboard": [
+      "C047",
+      "C048",
+      "C049",
+      "C050"
+    ],
+    "T_offboarding": [
+      "C051",
+      "C052"
+    ]
+  }
+}
