@@ -1,0 +1,225 @@
+WEBVTT
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/12-0
+00:00:03.120 --> 00:00:10.043
+<v Jordan Lee>Okay I think we're recording now. Thanks everyone for jumping on, I know it's the week before break.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/13-0
+00:00:12.121 --> 00:00:17.121
+<v Maria Gonzalez>Yeah no worries, half of campus is already gone so it's pretty quiet.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/14-0
+00:00:19.304 --> 00:00:22.765
+<v Sam Okafor>Parking lot's finally empty for once, which is nice.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/15-0
+00:00:23.281 --> 00:00:36.358
+<v Jordan Lee>Ha. So the plan today is to walk through the starter stories we sent over and catch anything that changed since the last workshop. Priya's here too, she'll be doing most of the build.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/16-0
+00:00:38.092 --> 00:00:39.492
+<v Priya Shah>Hi all.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/17-0
+00:00:40.982 --> 00:00:50.597
+<v Jordan Lee>Let's start with who can even see the request. Right now the catalog item is visible to every employee. Is that still what you want?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/18-0
+00:00:50.930 --> 00:01:02.468
+<v Maria Gonzalez>No, that came up with our security team. We decided only people with the hiring manager role, plus the HR onboarding team, should be able to see and submit it.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/19-0
+00:01:02.973 --> 00:01:08.742
+<v Dev Patel>Yeah, we had random people submitting requests for themselves last year, it was a mess.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/20-0
+00:01:10.700 --> 00:01:16.470
+<v Priya Shah>Got it, so we'd restrict it with user criteria on the catalog item. Easy enough.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/21-0
+00:01:17.290 --> 00:01:22.674
+<v Jordan Lee>Okay, approvals. Today the story says the hiring manager's manager approves and that's it.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/22-0
+00:01:23.868 --> 00:01:33.868
+<v Dev Patel>That works for staff. But for faculty hires the department chair has to approve too, after the manager. That's a hard requirement from the Provost's office.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/23-0
+00:01:35.227 --> 00:01:38.689
+<v Jordan Lee>And chair approval is only for faculty, not staff?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/24-0
+00:01:40.891 --> 00:01:43.968
+<v Dev Patel>Right, only when the employment type is faculty.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/25-0
+00:01:46.253 --> 00:01:50.099
+<v Jordan Lee>What about adjuncts, do they go through the same thing?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/26-0
+00:01:50.762 --> 00:01:59.223
+<v Dev Patel>Honestly I don't know. Adjuncts are kind of their own thing. I need to check with the Provost's office before we decide.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/27-0
+00:01:59.528 --> 00:02:02.605
+<v Jordan Lee>Okay, I'll put that down as a question.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/28-0
+00:02:03.764 --> 00:02:11.072
+<v Jordan Lee>Hardware. Sam, the story says the laptop request has to come in five business days before the start date.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/29-0
+00:02:13.410 --> 00:02:21.102
+<v Sam Okafor>Yeah, that's not enough anymore. With imaging and the vendor delays we need ten business days. Five just doesn't work.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/30-0
+00:02:23.129 --> 00:02:24.668
+<v Jordan Lee>Ten business days, okay.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/31-0
+00:02:25.595 --> 00:02:39.057
+<v Sam Okafor>And when we're out of stock on the standard model, the hiring manager should be able to pick a loaner laptop on the form so the person isn't sitting there with nothing on day one.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/32-0
+00:02:40.890 --> 00:02:47.043
+<v Priya Shah>So like a checkbox on the form, accept a loaner if the standard one isn't available?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/33-0
+00:02:48.950 --> 00:02:55.874
+<v Sam Okafor>Yeah, exactly. And if they pick it we swap it for the real one when it comes in.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/34-0
+00:02:57.897 --> 00:03:04.051
+<v Jordan Lee>Makes sense. And shipping, I think last time someone mentioned shipping laptops straight to people's homes?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/35-0
+00:03:05.807 --> 00:03:10.807
+<v Maria Gonzalez>Yeah I think we said ship to the home address for remote people.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/36-0
+00:03:12.178 --> 00:03:21.408
+<v Sam Okafor>Hmm. Actually no, scratch that. Everything has to come to the IT depot first for imaging and asset tagging. We can't image remotely yet.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/37-0
+00:03:22.126 --> 00:03:25.588
+<v Maria Gonzalez>Oh right, yeah. Depot first. Forget what I said.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/38-0
+00:03:26.367 --> 00:03:28.674
+<v Jordan Lee>Okay so depot stays as is.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/39-0
+00:03:29.103 --> 00:03:34.103
+<v Jordan Lee>Next, accounts. The current story creates the network account on the start date.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/40-0
+00:03:36.022 --> 00:03:47.945
+<v Maria Gonzalez>We want that two business days before the start date, so the person can actually log in at 8am on day one. But it should stay disabled until the start date.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/41-0
+00:03:48.379 --> 00:03:54.533
+<v Priya Shah>Created two days early but disabled, then enabled the morning of the start date. Got it.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/42-0
+00:03:55.523 --> 00:04:03.215
+<v Dev Patel>Oh, and rehires. We get a lot of rehires, people coming back as staff or switching over from student worker.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/43-0
+00:04:03.625 --> 00:04:14.779
+<v Dev Patel>If someone is a rehire, we need to reactivate their old account instead of creating a new one. Otherwise they end up with two usernames and it breaks everything.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/44-0
+00:04:16.128 --> 00:04:22.666
+<v Maria Gonzalez>Yeah that's a must. We'd need a rehire field on the form so the flow can branch.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/45-0
+00:04:24.989 --> 00:04:26.528
+<v Jordan Lee>Okay, rehire handling, noted.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/46-0
+00:04:27.996 --> 00:04:36.458
+<v Jordan Lee>While we're on accounts, one idea, we could also add a chatbot later that answers new hire questions, like a virtual agent.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/47-0
+00:04:36.883 --> 00:04:42.267
+<v Maria Gonzalez>Maybe someday. Not for this phase, we don't have the bandwidth to maintain it.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/48-0
+00:04:43.684 --> 00:04:45.084
+<v Jordan Lee>Totally fair.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/49-0
+00:04:47.257 --> 00:04:54.565
+<v Jordan Lee>Notifications. Right now the welcome email goes to the new hire on their start date, to their university email.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/50-0
+00:04:55.016 --> 00:05:08.477
+<v Dev Patel>That's kind of useless because they don't know how to get into their university email yet. We want it to go to their personal email three business days before they start, with the first-day instructions.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/51-0
+00:05:08.927 --> 00:05:14.312
+<v Priya Shah>Personal email, three business days before. Do we have the personal email from HR?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/52-0
+00:05:16.508 --> 00:05:21.508
+<v Dev Patel>Yeah, it's in the HR record, it should come over with the integration.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/53-0
+00:05:22.696 --> 00:05:29.619
+<v Jordan Lee>Okay. Then for fulfillment tasks, the SLA on provisioning tasks is three business days. Is that still right?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/54-0
+00:05:31.990 --> 00:05:34.298
+<v Maria Gonzalez>Yeah, that's still right, three days.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/55-0
+00:05:35.851 --> 00:05:39.313
+<v Jordan Lee>And on the form there's a cost center field.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/56-0
+00:05:40.887 --> 00:05:51.271
+<v Maria Gonzalez>So, finance mentioned they might want fund code instead of cost center, or maybe both. Let me confirm with finance and get back to you on that.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/57-0
+00:05:51.659 --> 00:05:57.812
+<v Jordan Lee>Okay, I'll leave the story as is for now and put it on the questions list.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/58-0
+00:05:58.293 --> 00:06:13.677
+<v Dev Patel>One more thing for HR. We really need a dashboard that shows requests that are at risk, like the start date is within three days and there are still open tasks. My team is checking that by hand every morning.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/59-0
+00:06:15.424 --> 00:06:21.578
+<v Maria Gonzalez>Yeah, plus one on that. It should be visible to HR onboarding and IT service management.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/60-0
+00:06:23.121 --> 00:06:29.275
+<v Priya Shah>So a dashboard filtered on start date within three business days and any incomplete fulfillment tasks.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/61-0
+00:06:30.271 --> 00:06:31.671
+<v Dev Patel>Exactly.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/62-0
+00:06:32.545 --> 00:06:36.006
+<v Jordan Lee>What about offboarding? We had a placeholder for it.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/63-0
+00:06:37.780 --> 00:06:42.780
+<v Maria Gonzalez>Let's park offboarding for phase two. We need to get onboarding right first.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/64-0
+00:06:43.771 --> 00:06:46.848
+<v Jordan Lee>Works for me. Anything else before we wrap?</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/65-0
+00:06:47.732 --> 00:06:50.040
+<v Sam Okafor>I think that's it from me.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/66-0
+00:06:50.628 --> 00:06:52.551
+<v Dev Patel>Same. Enjoy the break everyone.</v>
+
+33d9ae79-114c-c4f1-765b-957e886f2f9a/67-0
+00:06:54.271 --> 00:06:58.886
+<v Jordan Lee>Thanks all, I'll send a summary and the open questions after this.</v>
