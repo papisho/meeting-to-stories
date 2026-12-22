@@ -12,7 +12,10 @@ After Claude answers, code validates the answer (does the target story exist, di
 actually change anything) before anything reaches the Review sheet.
 """
 
+import difflib
+
 from .lint import split_ac, story_rules_text
+from .match import tokenize
 from .stories import story_text
 
 SYSTEM_TEMPLATE = """You update an agile backlog for a ServiceNow project based on what was said in a customer meeting.
@@ -21,7 +24,9 @@ You get ONE item from the meeting (with the exact quote and surrounding lines) a
 existing stories most related to it. Decide one action:
 
 - "update": an existing story covers this topic but the meeting changed or added to it.
-  Give the full new text of only the fields that change. Keep all wording that isn't affected.
+  Change only the fields the meeting changed, and give their full new text. Leave the short
+  description and description out unless the meeting changed what they say, and keep all
+  wording the meeting didn't affect.
 - "new": no existing story covers this. Write a complete new story.
 - "no_change": an existing story already says exactly this (for example, the customer
   just confirmed it). Name that story.
@@ -97,10 +102,11 @@ def propose_for_item(llm, item, utterances, index, epics, shortlisted=()):
         f"Existing epics: {', '.join(epics)}"
     )
     out = llm.call_tool(SYSTEM_TEMPLATE.format(rules=story_rules_text()), user, TOOL)
-    return validate(out, item, [s for s, _ in candidates])
+    meeting = " ".join(by_cue[c].text for c in sorted({item["quote_cue"], *item.get("context_cues", [])}) if c in by_cue)
+    return validate(out, item, [s for s, _ in candidates], meeting)
 
 
-def validate(out, item, candidates):
+def validate(out, item, candidates, meeting_text=""):
     """Deterministic checks on Claude's answer. Returns (proposal, error)."""
     cand = {s["Number"]: s for s in candidates}
     action = out.get("action")
@@ -117,13 +123,14 @@ def validate(out, item, candidates):
             return None, f"{action} points at {target or 'no story'}, which wasn't one of the stories it was shown"
         p["target_story"] = target
         if action == "update":
-            changes = {k: v for k, v in (out.get("changes") or {}).items() if v}
+            changes = {k: v for k, v in (out.get("changes") or {}).items() if v and k in _FIELD}
             cur = cand[target]
-            changes = {k: v for k, v in changes.items() if _norm(v) != _norm(cur[_FIELD[k]])}
+            changes = unchanged_fields_removed(changes, cur)
             if not changes:
                 p["action"] = "no_change"
                 p["reason"] += " (Marked no_change by code: the proposed text matched the current story.)"
             p["changes"] = changes
+            p["flags"] = rewrite_flags(changes, cur, meeting_text)
         return p, None
     if action == "new":
         st = out.get("new_story") or {}
@@ -135,6 +142,41 @@ def validate(out, item, candidates):
         p["target_story"] = ""
         return p, None
     return None, f"unknown action {action!r}"
+
+
+def unchanged_fields_removed(changes, story):
+    """Keep only the fields whose proposed text really differs from the story."""
+    return {k: v for k, v in changes.items() if k in _FIELD and _norm(v) != _norm(story[_FIELD[k]])}
+
+
+# Rule 8: an update changes only what the meeting changed. A short description or
+# description rewritten far more than that is flagged for the reviewer, not blocked.
+REWRITE_RATIO = 0.6       # difflib similarity below this = most of the field was rewritten
+FROM_MEETING = 0.6        # share of the added words that also appear in the meeting lines
+
+
+def rewrite_flags(changes, story, meeting_text):
+    """Flag short description / description rewrites the meeting doesn't explain.
+
+    A field counts as rewritten when old and new text are less than 60% similar. It's
+    still fine if most of the words it adds come from the meeting lines (the meeting
+    changed what that field says), so only rewrites that bring in other words are flagged.
+    """
+    meeting = set(tokenize(meeting_text))
+    flags = []
+    for key in ("short_description", "description"):
+        if key not in changes:
+            continue
+        old, new = str(story[_FIELD[key]]), str(changes[key])
+        ratio = difflib.SequenceMatcher(None, old, new).ratio()
+        if ratio >= REWRITE_RATIO:
+            continue
+        added = set(tokenize(new)) - set(tokenize(old))
+        if added and len(added & meeting) / len(added) >= FROM_MEETING:
+            continue
+        flags.append(f"Rewrites most of the {_FIELD[key].lower()} (similarity {ratio:.2f}) beyond what the meeting "
+                     "changed; rule 8 says keep the existing wording")
+    return flags
 
 
 _FIELD = {"short_description": "Short description", "description": "Description", "acceptance_criteria": "Acceptance criteria"}

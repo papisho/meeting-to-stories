@@ -61,9 +61,12 @@ def main():
                     shutil.copy(Path(args.out) / name, folder / name)
         print(f"Claude API calls made: {llm.calls}" + (" (replay)" if args.replay else f"; responses and outputs saved in {folder}"))
     elif args.cmd == "apply":
-        from .apply import apply_review
+        from .apply import ConflictError, apply_review
         out = args.out or str(Path(args.review).with_name("stories_updated.xlsx"))
-        counts = apply_review(args.review, out)
+        try:
+            counts = apply_review(args.review, out)
+        except ConflictError as e:
+            raise SystemExit(f"Error: {e}")
         print(f"Applied {counts['applied']}, rejected {counts['rejected']}, not reviewed {counts['not_reviewed']} -> {out}")
     elif args.cmd == "eval":
         from .evaluate import evaluate_files, to_markdown

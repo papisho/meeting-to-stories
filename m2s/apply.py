@@ -2,7 +2,9 @@
 
 Reads the Decision column of the Review sheet. Approve or Edit applies the (possibly edited)
 Proposed text; Reject and blank are skipped. New stories get the next story number and
-start in Draft. Every applied change is written to a Change log sheet, and the story's
+start in Draft. If two approved changes update the same story, nothing is written: the
+second would silently overwrite the first, so the reviewer has to pick one (or merge them by
+hand into one row) first. Every applied change is written to a Change log sheet, and the story's
 "Change notes" column records where the change came from, so there's always a trail
 back to the meeting.
 
@@ -17,6 +19,19 @@ from openpyxl import load_workbook
 from openpyxl.styles import Alignment
 
 APPLY = {"approve", "approved", "edit", "edited"}
+
+
+class ConflictError(Exception):
+    """Two approved changes target the same story."""
+
+
+def find_conflicts(groups):
+    """{story: [change ids]} for every story that more than one approved update targets."""
+    by_story = {}
+    for g in groups:
+        if g["decision"] in APPLY and g["action"] == "update":
+            by_story.setdefault(g["story"], []).append(g["change_id"])
+    return {story: ids for story, ids in by_story.items() if len(ids) > 1}
 
 
 def read_decisions(ws):
@@ -40,6 +55,13 @@ def read_decisions(ws):
 
 def apply_review(review_path, out_path, source_label="meeting"):
     wb = load_workbook(review_path)
+    groups = read_decisions(wb["Review"])
+    conflicts = find_conflicts(groups)
+    if conflicts:  # checked before anything is changed or saved
+        detail = "; ".join(f"{', '.join(ids)} all update {story}" for story, ids in sorted(conflicts.items()))
+        raise ConflictError(f"Nothing was written. Approved changes conflict: {detail}. "
+                            "Approve only one change per story (edit it to include the other's text if needed), "
+                            "set the others to Reject, and run apply again.")
     ws = wb["Stories"]
     header = [c.value for c in ws[1]]
     if "Change notes" not in header:
@@ -55,7 +77,7 @@ def apply_review(review_path, out_path, source_label="meeting"):
 
     counts = {"applied": 0, "rejected": 0, "not_reviewed": 0}
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
-    for g in read_decisions(wb["Review"]):
+    for g in groups:
         if g["decision"] not in APPLY:
             counts["rejected" if g["decision"].startswith("reject") else "not_reviewed"] += 1
             continue

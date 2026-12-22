@@ -7,7 +7,7 @@ from .evaluate import evaluate, to_markdown
 from .extract import extract_items, gate, why_not
 from .lint import lint_proposals
 from .match import StoryIndex
-from .merge import merge_new
+from .merge import merge_proposals
 from .parse import load_transcript
 from .propose import propose_for_item
 from .review import write_review
@@ -51,9 +51,11 @@ def run_pipeline(llm, transcript, stories_path, out_dir, attendees=None, answer_
             dropped.append({**it, "drop_reason": err})
         else:
             proposals.append(p)
-    proposals, merges = merge_new(llm, proposals)
+    proposals, merges, skipped_merges = merge_proposals(llm, proposals, stories, utterances)
     if merges:
-        log(f"   Merged {sum(len(m['merged']) for m in merges)} duplicate new-story proposal(s)")
+        log(f"   Merged {sum(len(m['merged']) for m in merges)} duplicate proposal(s)")
+    for sk in skipped_merges:
+        log(f"   Merge of {', '.join(sk['ids'])} refused by code: {sk['why']}")
     changes = [p for p in proposals if p["action"] in ("new", "update")]
     no_change = [p for p in proposals if p["action"] == "no_change"]
     for i, p in enumerate(changes, 1):
@@ -72,7 +74,7 @@ def run_pipeline(llm, transcript, stories_path, out_dir, attendees=None, answer_
     run = {
         "transcript": str(transcript), "stories": str(stories_path), "model": llm.model,
         "items": items, "changes": changes, "no_change": no_change, "questions": questions,
-        "followups": followups, "merges": merges, "not_stories": not_stories, "dropped": dropped,
+        "followups": followups, "merges": merges, "skipped_merges": skipped_merges, "not_stories": not_stories, "dropped": dropped,
     }
     (out_dir / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
     review_path = out_dir / "review.xlsx"

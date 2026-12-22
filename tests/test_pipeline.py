@@ -61,13 +61,13 @@ def handler(tool, user):
                 stories.append("STRY0099999")  # a made-up number: code must ignore it
             matches.append({"item_id": item_id, "stories": stories})
         return {"matches": matches}
-    if tool == "group_duplicate_stories":
+    if tool == "group_duplicate_proposals":
         # like the first live run: the rehire and dashboard topics each came up twice
-        titles = re.findall(r"^\[(P\d+)\] (.*)$", user, re.M)
+        titles = re.findall(r"^\[(P\d+)\] NEW: (.*)$", user, re.M)
         groups = []
         for word in ("rehire", "dashboard"):
             ids = [pid for pid, t in titles if word in t.lower()]
-            groups.append({"ids": ids + ["P99"], "reason": f"Both are the {word} story.",  # P99 doesn't exist: code must ignore it
+            groups.append({"ids": ids + ["P99"], "action": "new", "reason": f"Both are the {word} story.",  # P99 doesn't exist: code must ignore it
                            "merged_story": {"epic": "Accounts", "short_description": f"Merged {word} story",
                                             "description": "As an HR onboarding coordinator, I want one story, so that it's built once.",
                                             "acceptance_criteria": ["When the catalog item is submitted, the flow branches.", "A report shows it to the HR onboarding group."]}})

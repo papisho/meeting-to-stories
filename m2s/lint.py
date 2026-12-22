@@ -49,7 +49,7 @@ def lint_proposals(proposals, stories):
     targets = Counter(p["target_story"] for p in proposals if p["action"] == "update")
     news = [p for p in proposals if p["action"] == "new"]
     for p in proposals:
-        warnings = []
+        warnings = list(p.get("flags", []))  # from propose.py validation (rule 8)
         if p["action"] == "new":
             st = p["new_story"]
             warnings += check_story(st)
