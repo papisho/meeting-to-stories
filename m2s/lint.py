@@ -29,22 +29,39 @@ def story_rules_text():
     return m.group(1).strip() if m else md
 
 
+# Words that show up in half the backlog ("Add ... variable to the catalog item"), so sharing
+# them says nothing about two stories being the same. The first run flagged 13 unrelated
+# "Add ... variable" stories as duplicates because of these.
+TEMPLATE_WORDS = set(tokenize("add new create update variable field catalog item form story request "
+                              "onboarding hire hiring manager show allow user set"))
+
+
 def jaccard(a, b):
-    sa, sb = set(tokenize(a)), set(tokenize(b))
+    sa = set(tokenize(a)) - TEMPLATE_WORDS
+    sb = set(tokenize(b)) - TEMPLATE_WORDS
+    if len(sa & sb) < 2:
+        return 0.0
     return len(sa & sb) / max(len(sa | sb), 1)
 
 
 def lint_proposals(proposals, stories):
     by_num = {s["Number"]: s for s in stories}
     targets = Counter(p["target_story"] for p in proposals if p["action"] == "update")
+    news = [p for p in proposals if p["action"] == "new"]
     for p in proposals:
         warnings = []
         if p["action"] == "new":
             st = p["new_story"]
             warnings += check_story(st)
-            for s in stories:
-                if jaccard(st["short_description"], s["Short description"]) >= 0.5:
+            close = sorted(((jaccard(st["short_description"], s["Short description"]), s) for s in stories),
+                           key=lambda x: -x[0])
+            for score, s in close[:2]:
+                if score >= 0.5:
                     warnings.append(f"Possible duplicate of {s['Number']} ('{s['Short description']}')")
+            for o in news:
+                text = lambda x: f"{x['new_story']['short_description']} {x['new_story']['description']}"
+                if o is not p and jaccard(text(p), text(o)) >= 0.4:
+                    warnings.append(f"May overlap with {o['change_id']} (also a new story); review them together")
         elif p["action"] == "update":
             cur = by_num[p["target_story"]]
             merged = {

@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "Accounts and identity",
+      "short_description": "Add rehire field to onboarding form and reactivate rehires' old accounts",
+      "description": "As a hiring manager, I want to indicate on the New Hire Onboarding request that the person is a rehire, so that their old account is reactivated instead of a second username being created.",
+      "acceptance_criteria": [
+        "The New Hire Onboarding catalog item has a variable where the hiring manager indicates whether the new hire is a rehire.",
+        "When a request is submitted with the person marked as a rehire, the onboarding flow in Flow Designer follows a rehire branch that reactivates the person's old account.",
+        "When a request is submitted with the person marked as a rehire, the onboarding flow does not create a new account or username.",
+        "When a request is submitted with the person not marked as a rehire, the onboarding flow follows the new account branch."
+      ]
+    },
+    "reason": "No existing story covers rehires. The customer called this a must: a rehire field on the form so the flow can reactivate the old account instead of creating a duplicate (C032\u2013C033)."
+  }
+}

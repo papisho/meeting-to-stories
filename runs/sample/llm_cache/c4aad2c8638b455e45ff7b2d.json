@@ -1,0 +1,24 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010081",
+    "changes": {
+      "description": "As an HR onboarding coordinator, I want new hires to receive a welcome email at their personal email address before they start, so that they know what to expect on day one.",
+      "acceptance_criteria": [
+        "A welcome email is sent 3 business days before the start date.",
+        "The email is sent to the new hire's personal email address from the HR record.",
+        "The email includes the IT Service Desk contact information.",
+        "The email includes the first-day instructions."
+      ]
+    },
+    "open_questions": [
+      "What should the first-day instructions say, and who provides and maintains that text?",
+      "If a request is submitted or the start date is set less than 3 business days before the start date, when should the welcome email be sent?",
+      "What should happen if the HR record has no personal email for the new hire?",
+      "Which business-day schedule should the 3 business days be counted on (for example, the university business-day schedule)?"
+    ],
+    "reason": "STRY0010081 already covers the welcome email; the customer changed the timing and recipient and asked for first-day instructions. STRY0010132 already covers bringing the personal email over from HR, so it needs no change for this item."
+  }
+}

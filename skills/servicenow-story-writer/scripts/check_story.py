@@ -11,7 +11,9 @@ import re
 import sys
 
 VAGUE = ["user-friendly", "user friendly", "easy", "easily", "fast", "quickly", "intuitive", "seamless",
-         "robust", "appropriate", "appropriately", "properly", "as needed", "etc", "efficient", "simple"]
+         "robust", "appropriate", "appropriately", "properly", "as needed", "etc", "efficient", "simple", "accessible", "handled"]
+
+BARE_DAYS = re.compile(r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+days?\b", re.I)
 
 SN_TERMS = re.compile(
     r"\b(catalog item|variable|user criteria|role|acl|flow designer|flow|subflow|notification|email|sla|report|"
@@ -60,6 +62,8 @@ def check_story(story):
         hits = [w for w in VAGUE if re.search(rf"\b{re.escape(w)}\b", low)]
         if hits:
             warnings.append(f"AC {i} uses vague wording: {', '.join(hits)}")
+        if BARE_DAYS.search(line):
+            warnings.append(f"AC {i} says days without 'business' or 'calendar'")
 
     if not SN_TERMS.search(" ".join([short, desc] + ac)):
         warnings.append("Doesn't name any ServiceNow artifact (catalog item, variable, role, flow, table...)")

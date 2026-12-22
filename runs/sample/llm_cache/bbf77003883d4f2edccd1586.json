@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010040",
+    "changes": {
+      "short_description": "Create network account for new hires or reactivate it for rehires",
+      "description": "As an identity administrator, I want the network account created automatically for new hires and the old account reactivated for rehires (including former student workers), so that new hires can log in on their first day and rehires don't end up with two usernames.",
+      "acceptance_criteria": [
+        "When the onboarding flow runs for a hire who is not marked as a rehire, the network account is created on the start date.",
+        "The username of a newly created account follows the standard first initial + last name format.",
+        "The account is added to the default employee groups.",
+        "The onboarding form has a rehire field that the Flow Designer flow uses to branch between creating and reactivating an account.",
+        "When the hire is marked as a rehire, including a former student worker, the flow reactivates the person's old account with its existing username and does not create a new account."
+      ]
+    },
+    "reason": "The customer requires rehires to have their old account reactivated, with a rehire field on the form so the flow can branch. STRY0010040 already covers network account creation, so it is extended.",
+    "open_questions": [
+      "What information should be used to match a rehire to their old account (for example, a former username or an ID)?"
+    ]
+  }
+}

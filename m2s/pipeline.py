@@ -7,6 +7,7 @@ from .evaluate import evaluate, to_markdown
 from .extract import extract_items, gate, why_not
 from .lint import lint_proposals
 from .match import StoryIndex
+from .merge import merge_new
 from .parse import load_transcript
 from .propose import propose_for_item
 from .review import write_review
@@ -50,18 +51,28 @@ def run_pipeline(llm, transcript, stories_path, out_dir, attendees=None, answer_
             dropped.append({**it, "drop_reason": err})
         else:
             proposals.append(p)
+    proposals, merges = merge_new(llm, proposals)
+    if merges:
+        log(f"   Merged {sum(len(m['merged']) for m in merges)} duplicate new-story proposal(s)")
     changes = [p for p in proposals if p["action"] in ("new", "update")]
     no_change = [p for p in proposals if p["action"] == "no_change"]
     for i, p in enumerate(changes, 1):
         p["change_id"] = f"CHG-{i:02d}"
     lint_proposals(changes, stories)
+    # questions the agent hit while drafting: they go to the Open questions sheet, not into the story
+    followups = [{"summary": q, "speaker": "Agent", "side": f"while drafting {p['change_id']}",
+                  "time": p["time"], "quote": p["quote"], "change_id": p["change_id"]}
+                 for p in changes for q in p.get("open_questions", [])]
+    seen = set()
+    followups = [f for f in followups if not (f["summary"].lower() in seen or seen.add(f["summary"].lower()))]
     log(f"4-6. Proposed {len(changes)} changes ({sum(p['action'] == 'new' for p in changes)} new, "
-        f"{sum(p['action'] == 'update' for p in changes)} updates), {len(no_change)} no change")
+        f"{sum(p['action'] == 'update' for p in changes)} updates), {len(no_change)} no change, "
+        f"{len(followups)} follow-up questions")
 
     run = {
         "transcript": str(transcript), "stories": str(stories_path), "model": llm.model,
         "items": items, "changes": changes, "no_change": no_change, "questions": questions,
-        "not_stories": not_stories, "dropped": dropped,
+        "followups": followups, "merges": merges, "not_stories": not_stories, "dropped": dropped,
     }
     (out_dir / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
     review_path = out_dir / "review.xlsx"

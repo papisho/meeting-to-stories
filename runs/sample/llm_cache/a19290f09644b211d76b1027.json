@@ -1,9 +1,0 @@
-{
-  "model": "claude-sonnet-5-6",
-  "tool": "propose_change",
-  "output": {
-    "action": "no_change",
-    "target_story": "STRY0010047",
-    "reason": "The customer confirmed that all laptops must go to the IT depot first for imaging and asset tagging, which STRY0010047 already covers. The consultant also noted that the depot process stays as is."
-  }
-}

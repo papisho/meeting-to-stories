@@ -33,7 +33,9 @@ ITEMS = [
     ("change_to_existing", "confirmed", "Welcome email to personal email 3 business days before start", "We want it to go to their personal email three business days before they start", "C039"),
     ("decision", "confirmed", "Provisioning SLA stays 3 business days", "Yeah, that's still right, three days", "C043"),
     ("open_question", "tentative", "Cost center vs fund code", "Let me confirm with finance and get back to you on that", "C045"),
+    ("new_requirement", "confirmed", "Rehire field on the form so the flow can branch", "We'd need a rehire field on the form so the flow can branch", "C033"),
     ("new_requirement", "confirmed", "At-risk dashboard for HR", "We really need a dashboard that shows requests that are at risk", "C047"),
+    ("new_requirement", "confirmed", "At-risk dashboard visible to HR onboarding and ITSM", "It should be visible to HR onboarding and IT service management", "C048"),
     ("idea", "parked", "Offboarding", "Let's park offboarding for phase two", "C052"),
     # planted fake: nobody said this
     ("new_requirement", "confirmed", "New hires get a parking pass automatically", "every new hire gets a parking pass automatically", "C003"),
@@ -59,6 +61,17 @@ def handler(tool, user):
                 stories.append("STRY0099999")  # a made-up number: code must ignore it
             matches.append({"item_id": item_id, "stories": stories})
         return {"matches": matches}
+    if tool == "group_duplicate_stories":
+        # like the first live run: the rehire and dashboard topics each came up twice
+        titles = re.findall(r"^\[(P\d+)\] (.*)$", user, re.M)
+        groups = []
+        for word in ("rehire", "dashboard"):
+            ids = [pid for pid, t in titles if word in t.lower()]
+            groups.append({"ids": ids + ["P99"], "reason": f"Both are the {word} story.",  # P99 doesn't exist: code must ignore it
+                           "merged_story": {"epic": "Accounts", "short_description": f"Merged {word} story",
+                                            "description": "As an HR onboarding coordinator, I want one story, so that it's built once.",
+                                            "acceptance_criteria": ["When the catalog item is submitted, the flow branches.", "A report shows it to the HR onboarding group."]}})
+        return {"groups": groups}
     summary = re.search(r"Summary: (.*)", user).group(1)
     shown = re.findall(r"(STRY\d+) \| Epic", user)
     action, anchor = next(v for k, v in PLAN.items() if k.lower() in summary.lower())
@@ -84,7 +97,9 @@ def test_full_run_scores_and_applies(tmp_path):
     assert s["caught"] == 10 and s["expected"] == 10
     assert s["traps_avoided"] == 5
     assert s["dropped_by_quote_check"] == 1          # the planted fake
-    assert s["extras"] == 0
+    assert s["extras"] == 0                          # the two duplicate pairs were merged
+    assert sum(len(m["merged"]) for m in run["merges"]) == 2
+    assert sum(p["action"] == "new" for p in run["changes"]) == 3
     assert {n["why"] for n in run["not_stories"]} >= {"Reversed later in the meeting", "Parked for a later phase"}
 
     # review workbook has the expected sheets and a decision dropdown

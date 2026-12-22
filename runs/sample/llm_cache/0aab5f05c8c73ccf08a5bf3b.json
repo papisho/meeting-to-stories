@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "reason": "No existing story covers a dashboard of at-risk onboarding requests; the related reports cover overdue tasks and SLA breaches, not upcoming start dates with open tasks.",
+    "new_story": {
+      "epic": "Reporting",
+      "short_description": "Build dashboard of at-risk onboarding requests",
+      "description": "As an HR onboarding coordinator, I want a dashboard of requests whose start date is within 3 business days and that still have open fulfillment tasks, so that my team no longer has to check for at-risk requests by hand every morning.",
+      "acceptance_criteria": [
+        "When a request has a start date within 3 business days and at least one incomplete fulfillment task (sc_task), the at-risk requests dashboard lists that request.",
+        "When all fulfillment tasks on a request are complete, the dashboard does not list that request.",
+        "When a request has a start date more than 3 business days away, the dashboard does not list that request.",
+        "When a member of HR onboarding opens the dashboard, the list of at-risk requests is visible to them.",
+        "When a member of IT service management opens the dashboard, the list of at-risk requests is visible to them."
+      ]
+    },
+    "open_questions": [
+      "Should requests whose start date has already passed but still have open fulfillment tasks appear on the dashboard?",
+      "Which business-day schedule should the 3 business days use? Is it the university business-day schedule used for the laptop lead time?",
+      "Which columns or details should the dashboard show for each at-risk request?",
+      "Do cancelled or skipped fulfillment tasks count as incomplete?",
+      "Should anyone besides HR onboarding and IT service management be able to see the dashboard?"
+    ]
+  }
+}

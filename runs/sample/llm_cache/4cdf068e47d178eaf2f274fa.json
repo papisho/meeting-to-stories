@@ -6,7 +6,7 @@
       {
         "kind": "change_to_existing",
         "status": "confirmed",
-        "summary": "Restrict catalog item visibility and submission to users with the hiring manager role and the HR onboarding team, instead of all employees.",
+        "summary": "Restrict the catalog item so only hiring managers and the HR onboarding team can see and submit it, instead of all employees.",
         "quote": "only people with the hiring manager role, plus the HR onboarding team, should be able to see and submit it",
         "quote_cue": "C007",
         "context_cues": [
@@ -16,9 +16,9 @@
         ]
       },
       {
-        "kind": "new_requirement",
+        "kind": "change_to_existing",
         "status": "confirmed",
-        "summary": "For faculty hires only, the department chair must also approve after the hiring manager's manager.",
+        "summary": "For faculty hires only (employment type faculty), the department chair must also approve after the manager's manager.",
         "quote": "for faculty hires the department chair has to approve too, after the manager",
         "quote_cue": "C011",
         "context_cues": [
@@ -42,7 +42,7 @@
         "kind": "change_to_existing",
         "status": "confirmed",
         "summary": "Change the laptop request lead time from five to ten business days before the start date.",
-        "quote": "we need ten business days. Five just doesn't work.",
+        "quote": "With imaging and the vendor delays we need ten business days.",
         "quote_cue": "C018",
         "context_cues": [
           "C017",
@@ -52,7 +52,7 @@
       {
         "kind": "new_requirement",
         "status": "confirmed",
-        "summary": "Let the hiring manager opt for a loaner laptop on the form when the standard model is out of stock, to be swapped when the standard one arrives.",
+        "summary": "Add a form option for the hiring manager to accept a loaner laptop when the standard model is out of stock, to be swapped for the standard one when it arrives.",
         "quote": "the hiring manager should be able to pick a loaner laptop on the form",
         "quote_cue": "C020",
         "context_cues": [
@@ -63,7 +63,7 @@
       {
         "kind": "idea",
         "status": "superseded",
-        "summary": "Ship laptops to the home address for remote people.",
+        "summary": "Ship laptops to the home address for remote people (reversed in favor of depot delivery).",
         "quote": "I think we said ship to the home address for remote people.",
         "quote_cue": "C024",
         "context_cues": [
@@ -86,7 +86,7 @@
       {
         "kind": "change_to_existing",
         "status": "confirmed",
-        "summary": "Create the network account two business days before the start date, keep it disabled, and enable it on the morning of the start date.",
+        "summary": "Create the network account two business days before the start date, keep it disabled, and enable it the morning of the start date.",
         "quote": "We want that two business days before the start date",
         "quote_cue": "C029",
         "context_cues": [
@@ -97,7 +97,7 @@
       {
         "kind": "new_requirement",
         "status": "confirmed",
-        "summary": "Reactivate a rehire's old account instead of creating a new one.",
+        "summary": "For rehires, including former student workers, reactivate the old account instead of creating a new one.",
         "quote": "If someone is a rehire, we need to reactivate their old account instead of creating a new one.",
         "quote_cue": "C032",
         "context_cues": [
@@ -108,7 +108,7 @@
       {
         "kind": "new_requirement",
         "status": "confirmed",
-        "summary": "Add a rehire field to the form so the flow can branch.",
+        "summary": "Add a rehire field on the form so the flow can branch.",
         "quote": "We'd need a rehire field on the form so the flow can branch.",
         "quote_cue": "C033",
         "context_cues": [
@@ -123,8 +123,7 @@
         "quote": "Maybe someday. Not for this phase, we don't have the bandwidth to maintain it.",
         "quote_cue": "C036",
         "context_cues": [
-          "C035",
-          "C037"
+          "C035"
         ]
       },
       {
@@ -152,7 +151,7 @@
       {
         "kind": "open_question",
         "status": "tentative",
-        "summary": "Maria will confirm with finance whether the form needs fund code instead of cost center, or both.",
+        "summary": "Maria will confirm with finance whether the form should use fund code instead of cost center, or both.",
         "quote": "finance mentioned they might want fund code instead of cost center, or maybe both. Let me confirm with finance",
         "quote_cue": "C045",
         "context_cues": [
@@ -163,28 +162,19 @@
       {
         "kind": "new_requirement",
         "status": "confirmed",
-        "summary": "Provide a dashboard of at-risk requests (start date within three business days with incomplete fulfillment tasks).",
+        "summary": "Build a dashboard of at-risk requests (start date within three business days with open fulfillment tasks), visible to HR onboarding and IT service management.",
         "quote": "We really need a dashboard that shows requests that are at risk",
         "quote_cue": "C047",
         "context_cues": [
+          "C048",
           "C049",
           "C050"
         ]
       },
       {
-        "kind": "new_requirement",
-        "status": "confirmed",
-        "summary": "The at-risk dashboard should be visible to HR onboarding and IT service management.",
-        "quote": "It should be visible to HR onboarding and IT service management.",
-        "quote_cue": "C048",
-        "context_cues": [
-          "C047"
-        ]
-      },
-      {
-        "kind": "decision",
+        "kind": "idea",
         "status": "parked",
-        "summary": "Offboarding is deferred to phase two.",
+        "summary": "Offboarding is parked for phase two.",
         "quote": "Let's park offboarding for phase two.",
         "quote_cue": "C052",
         "context_cues": [

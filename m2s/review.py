@@ -86,7 +86,8 @@ def write_review(stories_path, out_path, run):
             row += 1
         values = {
             1: p["change_id"], 2: p["action"].upper(), 3: p.get("target_story") or "(new)", 4: epic,
-            8: f"\"{p['quote']}\"", 9: f"{p['speaker']} ({p['side']})", 10: p["time"], 11: p["reason"],
+            8: "\n".join([f"\"{p['quote']}\""] + [f"Also: \"{a['quote']}\" ({a['speaker']}, {a['time']})" for a in p.get("also_quotes", [])]),
+            9: f"{p['speaker']} ({p['side']})", 10: p["time"], 11: p["reason"],
             12: "\n".join(f"- {w}" for w in p["warnings"]) or "OK", 13: None, 14: None,
         }
         for c, v in values.items():
@@ -101,7 +102,8 @@ def write_review(stories_path, out_path, run):
                 ws.cell(row=r, column=c).border = BOX
 
     _table_sheet(wb, "Open questions", [("Question", 50), ("Raised by", 22), ("Time", 9), ("Evidence from the meeting", 60)],
-                 [[q["summary"], f"{q['speaker']} ({q['side']})", q["time"], f"\"{q['quote']}\""] for q in run["questions"]])
+                 [[q["summary"], f"{q['speaker']} ({q['side']})", q["time"], f"\"{q['quote']}\""]
+                  for q in run["questions"] + run.get("followups", [])])
     _table_sheet(wb, "Not stories", [("Item", 50), ("Why it's not a story", 30), ("Said by", 22), ("Time", 9), ("Evidence", 55)],
                  [[n["summary"], n["why"], f"{n['speaker']} ({n['side']})", n["time"], f"\"{n['quote']}\""] for n in run["not_stories"]])
     _table_sheet(wb, "No change", [("Item", 50), ("Already covered by", 14), ("Why", 50), ("Evidence", 50)],
@@ -116,7 +118,8 @@ def write_review(stories_path, out_path, run):
                           "Then run:  python -m m2s apply <this file>"),
         ("Transcript", run["transcript"]), ("Backlog", run["stories"]), ("Model", run["model"]),
         ("Generated", datetime.now().strftime("%Y-%m-%d %H:%M")),
-        ("Proposed changes", len(run["changes"])), ("Open questions", len(run["questions"])),
+        ("Proposed changes", len(run["changes"])), ("Open questions", len(run["questions"]) + len(run.get("followups", []))),
+        ("Merged duplicates", sum(len(m["merged"]) for m in run.get("merges", []))),
         ("Not stories", len(run["not_stories"])), ("No change needed", len(run["no_change"])),
         ("Dropped by checks", len(run["dropped"])),
     ]:

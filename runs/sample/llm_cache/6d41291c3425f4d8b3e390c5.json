@@ -11,6 +11,6 @@
         "HR onboarding admins can override the rule with a reason."
       ]
     },
-    "reason": "Sam Okafor (C018) said imaging and vendor delays require ten business days instead of five, so only the threshold in the first acceptance criterion changes."
+    "reason": "The customer said five business days is no longer enough because of imaging and vendor delays, and ten business days are needed. Only the number in the first acceptance criterion changes."
   }
 }

@@ -1,0 +1,16 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010048",
+    "changes": {
+      "acceptance_criteria": [
+        "If the start date is less than 10 business days after the submit date, the form shows an error and the laptop option is blocked.",
+        "The lead time uses the university business-day schedule.",
+        "HR onboarding admins can override the rule with a reason."
+      ]
+    },
+    "reason": "Sam Okafor (C018) said imaging and vendor delays require ten business days, so the lead time in criterion 1 changes from 5 to 10 business days."
+  }
+}

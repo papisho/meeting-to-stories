@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "reason": "No existing story covers a view of at-risk requests; the related reports cover overdue tasks and SLA breaches, not upcoming start dates with open tasks.",
+    "new_story": {
+      "epic": "Reporting",
+      "short_description": "Dashboard: At-risk requests with start date within 3 business days",
+      "description": "As an HR onboarding coordinator, I want a dashboard of requests whose start date is within 3 business days and that still have open fulfillment tasks, so that my team no longer has to check for them by hand every morning.",
+      "acceptance_criteria": [
+        "A dashboard of at-risk requests exists and is shared with the HR onboarding group and the IT service management group.",
+        "When a request has a start date within 3 business days and at least one incomplete fulfillment task (sc_task), the dashboard lists that request.",
+        "When all fulfillment tasks on a request are complete, the dashboard does not list that request.",
+        "When a request's start date is more than 3 business days away, the dashboard does not list that request."
+      ]
+    }
+  }
+}

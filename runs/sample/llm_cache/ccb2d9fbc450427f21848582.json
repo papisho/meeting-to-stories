@@ -1,0 +1,18 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "reason": "The customer asked for a loaner laptop option when the standard model is out of stock, with a later swap. No existing Hardware story covers loaners or stock shortages.",
+    "new_story": {
+      "epic": "Hardware",
+      "short_description": "Offer a loaner laptop option when the standard model is out of stock",
+      "description": "As a hiring manager, I want to accept a loaner laptop on the request form if the standard model is out of stock, so that the new hire has a device on day one.",
+      "acceptance_criteria": [
+        "When the hiring manager fills out the request form, a checkbox variable lets them accept a loaner laptop if the standard model is not available.",
+        "Given the loaner checkbox is selected and the standard model is out of stock, when the request is fulfilled, a loaner laptop is assigned to the new hire.",
+        "Given a new hire has been issued a loaner laptop, when the standard model arrives, the loaner is swapped for the standard model."
+      ]
+    }
+  }
+}

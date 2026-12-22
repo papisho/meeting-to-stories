@@ -1,0 +1,21 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010030",
+    "changes": {
+      "acceptance_criteria": [
+        "On submit, an approval is sent to the requester's manager (from the sys_user record).",
+        "When the Employment type is Faculty and the manager approves, an approval is then sent to the department chair.",
+        "When the Employment type is not Faculty, no department chair approval is sent.",
+        "The request does not move to fulfillment until it is approved, including department chair approval when the Employment type is Faculty.",
+        "If rejected, the request closes as Closed Incomplete and the requester is notified."
+      ]
+    },
+    "reason": "The customer added a required department chair approval, after the manager approval, for faculty hires only. This belongs in the existing manager approval story (C011, C013).",
+    "open_questions": [
+      "How should ServiceNow identify the department chair for a faculty hire (for example, the department head on the department record, or another source)?"
+    ]
+  }
+}

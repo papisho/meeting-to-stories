@@ -2,7 +2,7 @@
 
 - Expected changes caught: **10 / 10**
 - Traps avoided: **5 / 5**
-- Extra proposals (not in the key, need a human look): **2**
+- Extra proposals (not in the key, need a human look): **1**
 - Items dropped by the quote check: **0**
 
 | Expected | Type | Result | Via | Note |
@@ -13,7 +13,7 @@
 | Account created 2 business days before start, disabled until the start date. | update | caught | CHG-05 |  |
 | Welcome email goes to personal email 3 business days before start, with first-day instructions. | update | caught | CHG-08 |  |
 | Hiring manager can accept a loaner laptop when the standard model is out of stock. | new | caught | CHG-04 |  |
-| Rehire field; reactivate the existing account instead of creating a new one. | new | caught | CHG-06 |  |
+| Rehire field; reactivate the existing account instead of creating a new one. | new | caught | CHG-07 |  |
 | At-risk dashboard: start date within 3 business days and open tasks; for HR onboarding and ITSM. | new | caught | CHG-09 |  |
 | Do adjunct faculty follow the same approval process? (Dev checking with Provost's office) | open_question | caught | open question |  |
 | Cost center vs fund code (or both)? (Maria confirming with finance) | open_question | caught | open question |  |
@@ -28,5 +28,4 @@
 
 **Extra proposals**
 
-- CHG-07 (new (new)): Add a rehire field to the form so the flow can branch.
-- CHG-10 (new (new)): The at-risk dashboard should be visible to HR onboarding and IT service management.
+- CHG-06 (update STRY0010040): For rehires, including former student workers, reactivate the old account instead of creating a new one.

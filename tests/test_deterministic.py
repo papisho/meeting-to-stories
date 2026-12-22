@@ -112,3 +112,16 @@ def test_validate_rejects_targets_it_wasnt_shown_and_empty_updates():
     same = {"description": cand[0]["Description"]}
     p, err = validate({"action": "update", "target_story": cand[0]["Number"], "changes": same, "reason": "r"}, item, cand)
     assert p["action"] == "no_change"
+
+
+def test_checker_flags_bare_days_and_duplicate_check_ignores_template_words():
+    from m2s.lint import jaccard
+    story = {"short_description": "At-risk onboarding dashboard",
+             "description": "As an HR onboarding coordinator, I want a dashboard, so that I see risks early.",
+             "acceptance_criteria": ["The report lists requests starting within 3 days.",
+                                     "The dashboard is accessible to the HR team."]}
+    w = check_story(story)
+    assert any("business" in x for x in w) and any("accessible" in x for x in w)
+    # the first live run flagged these as duplicates; they only share template words
+    assert jaccard("Add rehire variable to the catalog item", "Add building variable to the catalog item") == 0.0
+    assert jaccard("Reactivate the old account for rehires", "Rehire account reactivation branch") > 0

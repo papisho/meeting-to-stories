@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010030",
+    "reason": "STRY0010030 covers new hire approvals; the customer added a required department chair approval after the manager's approval, only when employment type is Faculty.",
+    "changes": {
+      "description": "As a hiring manager's manager, I want to approve new hire requests from my team, with the department chair also approving faculty hires, so that only budgeted positions get onboarded.",
+      "acceptance_criteria": [
+        "On submit, an approval is sent to the requester's manager (from the sys_user record).",
+        "When the Employment type is Faculty and the manager approves, the approval flow sends an approval to the department chair.",
+        "When the Employment type is not Faculty, no department chair approval is created.",
+        "The request does not move to fulfillment until it is approved, including department chair approval when the Employment type is Faculty.",
+        "If rejected, the request closes as Closed Incomplete and the requester is notified."
+      ]
+    },
+    "open_questions": [
+      "How should ServiceNow identify the department chair for a faculty hire (for example, the department head on the department record, a group, or a form field), and which department is used?",
+      "The existing story names the approver as the hiring manager's manager in the description, but criterion 1 sends the approval to the requester's manager. Is the requester always the hiring manager?"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "reason": "No existing Hardware story covers a loaner laptop when the standard model is out of stock; STRY0010044 is about which standard options each employment type sees.",
+    "new_story": {
+      "epic": "Hardware",
+      "short_description": "Offer a loaner laptop option when the standard model is out of stock",
+      "description": "As a hiring manager, I want to accept a loaner laptop on the request form when the standard model is out of stock, so that the new hire has a device on day one.",
+      "acceptance_criteria": [
+        "When the standard laptop model is out of stock, the catalog item form shows the hiring manager a checkbox variable to accept a loaner laptop.",
+        "When the hiring manager selects the checkbox and submits the form, the requested item (sc_req_item) records that a loaner laptop was accepted.",
+        "Given a loaner laptop was accepted, when the standard laptop comes in, the loaner is swapped for the standard laptop."
+      ]
+    },
+    "open_questions": [
+      "How should the form know the standard model is out of stock (for example, an asset stockroom check, a manually maintained flag, or a vendor feed)?",
+      "Should the loaner checkbox appear only when the standard model is out of stock, or always, worded as 'accept a loaner if the standard one isn't available'?",
+      "Who performs the swap when the standard laptop arrives, and should a task or notification be created for them and the hiring manager?",
+      "Does the loaner option apply to all employment types, including student workers who get a shared device?",
+      "What happens if no loaner laptop is available either?",
+      "Does the 5 business day lead time rule for laptop requests (STRY0010048) also apply to loaner laptops?"
+    ]
+  }
+}
