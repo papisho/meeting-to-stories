@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010040",
+    "changes": {
+      "acceptance_criteria": [
+        "The network account is created, in a disabled state, 2 business days before the start date.",
+        "The network account is enabled on the start date, so that the new hire can log in at 8am that day.",
+        "The username follows the standard first initial + last name format.",
+        "The account is added to the default employee groups."
+      ]
+    },
+    "reason": "The customer changed account creation from the start date to 2 business days before it, with the account kept disabled until the start date (C029, confirmed in C030)."
+  }
+}

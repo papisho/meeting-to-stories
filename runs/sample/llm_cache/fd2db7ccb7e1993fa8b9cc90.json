@@ -1,0 +1,21 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010022",
+    "changes": {
+      "description": "As an IT service manager, I want the New Hire Onboarding catalog item to be available only to hiring managers and the HR onboarding team, so that new hire requests come through one place.",
+      "acceptance_criteria": [
+        "The New Hire Onboarding item appears in the Service Portal under IT Services for users permitted by its user criteria.",
+        "When a user with the hiring_manager role or a member of the HR onboarding team opens the Service Portal, user criteria on the catalog item allow that user to view and submit it.",
+        "When an employee who has neither the hiring_manager role nor membership in the HR onboarding team browses or searches the Service Portal, or opens the item's direct link, the employee cannot view or submit the item.",
+        "Students and guests cannot see the item."
+      ]
+    },
+    "open_questions": [
+      "Which ServiceNow group or role identifies the members of the HR onboarding team?"
+    ],
+    "reason": "The customer replaced access for all employees with access for only the hiring manager role and the HR onboarding team (C007). STRY0010022 already controls visibility of this item, and the hiring_manager role itself is covered by STRY0010122."
+  }
+}

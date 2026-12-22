@@ -1,0 +1,21 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010040",
+    "changes": {
+      "acceptance_criteria": [
+        "The network account is created on the start date.",
+        "The username follows the standard first initial + last name format.",
+        "The account is added to the default employee groups.",
+        "The onboarding catalog item has a rehire variable that identifies whether the person is a rehire, including someone returning as staff or switching from student worker.",
+        "When the rehire variable indicates a rehire, the onboarding flow in Flow Designer branches to reactivate the person's old account, and no new account or second username is created."
+      ]
+    },
+    "reason": "The customer said rehires must have their old account reactivated, with a rehire field on the form so the flow can branch (C031\u2013C033). This changes the existing network account creation story, so a separate story isn't needed.",
+    "open_questions": [
+      "How should a rehire's old account be identified (for example, by a previous username or an ID number)?"
+    ]
+  }
+}

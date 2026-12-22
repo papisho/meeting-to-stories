@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "no_change",
+    "target_story": "STRY0010047",
+    "reason": "The customer confirmed that all hardware goes to the IT depot first for imaging and asset tagging, which STRY0010047 already covers with its description and depot ship-to criterion."
+  }
+}

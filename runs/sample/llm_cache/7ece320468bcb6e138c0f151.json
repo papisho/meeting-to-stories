@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010081",
+    "changes": {
+      "acceptance_criteria": [
+        "A welcome email is sent 3 business days before the start date.",
+        "The email is sent to the new hire's personal email address from the HR record.",
+        "The email includes the IT Service Desk contact information.",
+        "The email includes the first-day instructions."
+      ]
+    },
+    "reason": "The customer changed the welcome email's timing (start date to 3 business days before) and recipient (university to personal email), and asked for first-day instructions in it. STRY0010132 already covers bringing the personal email over from the HR record, so it needs no change."
+  }
+}

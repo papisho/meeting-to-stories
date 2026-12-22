@@ -1,0 +1,188 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "record_items",
+  "output": {
+    "items": [
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Restrict visibility and submission of the catalog item to the hiring manager role and the HR onboarding team, instead of all employees.",
+        "quote": "We decided only people with the hiring manager role, plus the HR onboarding team, should be able to see and submit it.",
+        "quote_cue": "C007",
+        "context_cues": [
+          "C006",
+          "C008",
+          "C009"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "For faculty hires only, require department chair approval after the hiring manager's manager approves.",
+        "quote": "for faculty hires the department chair has to approve too, after the manager. That's a hard requirement from the Provost's office.",
+        "quote_cue": "C011",
+        "context_cues": [
+          "C010",
+          "C012",
+          "C013"
+        ]
+      },
+      {
+        "kind": "open_question",
+        "status": "tentative",
+        "summary": "Dev needs to check with the Provost's office how approvals apply to adjuncts.",
+        "quote": "I need to check with the Provost's office before we decide.",
+        "quote_cue": "C015",
+        "context_cues": [
+          "C014",
+          "C016"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Increase the laptop request lead time from five to ten business days before the start date.",
+        "quote": "With imaging and the vendor delays we need ten business days. Five just doesn't work.",
+        "quote_cue": "C018",
+        "context_cues": [
+          "C017",
+          "C019"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "Let the hiring manager choose on the form to accept a loaner laptop when the standard model is out of stock, to be swapped when the standard one arrives.",
+        "quote": "when we're out of stock on the standard model, the hiring manager should be able to pick a loaner laptop on the form",
+        "quote_cue": "C020",
+        "context_cues": [
+          "C021",
+          "C022"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "superseded",
+        "summary": "Ship laptops to the home address for remote people (later withdrawn).",
+        "quote": "I think we said ship to the home address for remote people.",
+        "quote_cue": "C024",
+        "context_cues": [
+          "C023",
+          "C025",
+          "C026"
+        ]
+      },
+      {
+        "kind": "decision",
+        "status": "confirmed",
+        "summary": "Confirms the existing behavior that all laptops go to the IT depot first for imaging and asset tagging.",
+        "quote": "Everything has to come to the IT depot first for imaging and asset tagging.",
+        "quote_cue": "C025",
+        "context_cues": [
+          "C026",
+          "C027"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Create the network account two business days before the start date, keep it disabled, and enable it on the start date.",
+        "quote": "We want that two business days before the start date, so the person can actually log in at 8am on day one. But it should stay disabled until the start date.",
+        "quote_cue": "C029",
+        "context_cues": [
+          "C028",
+          "C030"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "For rehires, reactivate the old account instead of creating a new one.",
+        "quote": "If someone is a rehire, we need to reactivate their old account instead of creating a new one.",
+        "quote_cue": "C032",
+        "context_cues": [
+          "C031",
+          "C033"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "Add a rehire field to the form so the flow can branch.",
+        "quote": "We'd need a rehire field on the form so the flow can branch.",
+        "quote_cue": "C033",
+        "context_cues": [
+          "C032",
+          "C034"
+        ]
+      },
+      {
+        "kind": "idea",
+        "status": "parked",
+        "summary": "A chatbot or virtual agent to answer new hire questions is deferred beyond this phase.",
+        "quote": "Maybe someday. Not for this phase, we don't have the bandwidth to maintain it.",
+        "quote_cue": "C036",
+        "context_cues": [
+          "C035",
+          "C037"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Send the welcome email with first-day instructions to the new hire's personal email three business days before the start date, instead of to university email on the start date.",
+        "quote": "We want it to go to their personal email three business days before they start, with the first-day instructions.",
+        "quote_cue": "C039",
+        "context_cues": [
+          "C038",
+          "C040",
+          "C041"
+        ]
+      },
+      {
+        "kind": "decision",
+        "status": "confirmed",
+        "summary": "Confirms the existing three business day SLA on provisioning tasks.",
+        "quote": "Yeah, that's still right, three days.",
+        "quote_cue": "C043",
+        "context_cues": [
+          "C042"
+        ]
+      },
+      {
+        "kind": "open_question",
+        "status": "tentative",
+        "summary": "Maria will confirm with finance whether the form should use fund code instead of cost center, or both.",
+        "quote": "finance mentioned they might want fund code instead of cost center, or maybe both. Let me confirm with finance",
+        "quote_cue": "C045",
+        "context_cues": [
+          "C044",
+          "C046"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "Provide a dashboard of at-risk requests (start date within three business days with open fulfillment tasks), visible to HR onboarding and IT service management.",
+        "quote": "We really need a dashboard that shows requests that are at risk, like the start date is within three days and there are still open tasks.",
+        "quote_cue": "C047",
+        "context_cues": [
+          "C048",
+          "C049",
+          "C050"
+        ]
+      },
+      {
+        "kind": "decision",
+        "status": "parked",
+        "summary": "Offboarding is deferred to phase two.",
+        "quote": "Let's park offboarding for phase two.",
+        "quote_cue": "C052",
+        "context_cues": [
+          "C051",
+          "C053"
+        ]
+      }
+    ]
+  }
+}
