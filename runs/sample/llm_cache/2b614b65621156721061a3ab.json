@@ -1,0 +1,18 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0010030",
+    "changes": {
+      "acceptance_criteria": [
+        "On submit, an approval is sent to the requester's manager (from the sys_user record).",
+        "When Employment type is Faculty and the manager approves, an approval is then sent to the department chair.",
+        "When Employment type is not Faculty, no department chair approval is requested.",
+        "The request does not move to fulfillment until all required approvals are approved.",
+        "If rejected, the request closes as Closed Incomplete and the requester is notified."
+      ]
+    },
+    "reason": "The customer said faculty hires also need department chair approval after the manager, only when Employment type is Faculty (C011\u2013C013). Open question: how is the department chair identified in ServiceNow (for example, from the cmn_department record)?"
+  }
+}

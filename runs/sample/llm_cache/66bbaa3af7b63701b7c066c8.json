@@ -1,0 +1,18 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "New hire request",
+      "short_description": "Add rehire variable to the New Hire Onboarding form for flow branching",
+      "description": "As a hiring manager, I want to indicate on the onboarding request that the new hire is a rehire, so that their old account is reactivated instead of a second username being created.",
+      "acceptance_criteria": [
+        "The New Hire Onboarding catalog item has a variable that records whether the new hire is a rehire.",
+        "When a request is submitted, the onboarding flow in Flow Designer can branch on the rehire variable's value.",
+        "Given a request marked as a rehire, when the onboarding flow runs the account step, it follows the reactivate-existing-account path and does not create a new account."
+      ]
+    },
+    "reason": "No existing story covers rehires. The customer called a rehire field a must so the flow can reactivate the old account. Open questions: the field type, whether it is mandatory, and how the old account is identified."
+  }
+}

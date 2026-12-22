@@ -1,0 +1,758 @@
+{
+  "transcript": "/workspaces/meeting-to-stories/data/transcript.vtt",
+  "stories": "/workspaces/meeting-to-stories/data/stories.xlsx",
+  "model": "claude-sonnet-5-6",
+  "items": [
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Restrict catalog item visibility and submission to users with the hiring manager role and the HR onboarding team, instead of all employees.",
+      "quote": "only people with the hiring manager role, plus the HR onboarding team, should be able to see and submit it",
+      "quote_cue": "C007",
+      "context_cues": [
+        "C006",
+        "C008",
+        "C009"
+      ],
+      "item_id": "I01",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:00:50"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "For faculty hires only, the department chair must also approve after the hiring manager's manager.",
+      "quote": "for faculty hires the department chair has to approve too, after the manager",
+      "quote_cue": "C011",
+      "context_cues": [
+        "C010",
+        "C012",
+        "C013"
+      ],
+      "item_id": "I02",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:01:23"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Dev needs to check with the Provost's office whether adjuncts follow the same chair approval.",
+      "quote": "I need to check with the Provost's office before we decide.",
+      "quote_cue": "C015",
+      "context_cues": [
+        "C014",
+        "C016"
+      ],
+      "item_id": "I03",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:01:50"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Change the laptop request lead time from five to ten business days before the start date.",
+      "quote": "we need ten business days. Five just doesn't work.",
+      "quote_cue": "C018",
+      "context_cues": [
+        "C017",
+        "C019"
+      ],
+      "item_id": "I04",
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:02:13"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "Let the hiring manager opt for a loaner laptop on the form when the standard model is out of stock, to be swapped when the standard one arrives.",
+      "quote": "the hiring manager should be able to pick a loaner laptop on the form",
+      "quote_cue": "C020",
+      "context_cues": [
+        "C021",
+        "C022"
+      ],
+      "item_id": "I05",
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:02:25"
+    },
+    {
+      "kind": "idea",
+      "status": "superseded",
+      "summary": "Ship laptops to the home address for remote people.",
+      "quote": "I think we said ship to the home address for remote people.",
+      "quote_cue": "C024",
+      "context_cues": [
+        "C023",
+        "C025",
+        "C026"
+      ],
+      "item_id": "I06",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:03:05"
+    },
+    {
+      "kind": "decision",
+      "status": "confirmed",
+      "summary": "Confirms existing behavior: all laptops go to the IT depot first for imaging and asset tagging.",
+      "quote": "Everything has to come to the IT depot first for imaging and asset tagging.",
+      "quote_cue": "C025",
+      "context_cues": [
+        "C026",
+        "C027"
+      ],
+      "item_id": "I07",
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:03:12"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Create the network account two business days before the start date, keep it disabled, and enable it on the morning of the start date.",
+      "quote": "We want that two business days before the start date",
+      "quote_cue": "C029",
+      "context_cues": [
+        "C028",
+        "C030"
+      ],
+      "item_id": "I08",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:03:36"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "Reactivate a rehire's old account instead of creating a new one.",
+      "quote": "If someone is a rehire, we need to reactivate their old account instead of creating a new one.",
+      "quote_cue": "C032",
+      "context_cues": [
+        "C031",
+        "C033"
+      ],
+      "item_id": "I09",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:04:03"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "Add a rehire field to the form so the flow can branch.",
+      "quote": "We'd need a rehire field on the form so the flow can branch.",
+      "quote_cue": "C033",
+      "context_cues": [
+        "C032",
+        "C034"
+      ],
+      "item_id": "I10",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:04:16"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "A virtual agent chatbot to answer new hire questions is not for this phase.",
+      "quote": "Maybe someday. Not for this phase, we don't have the bandwidth to maintain it.",
+      "quote_cue": "C036",
+      "context_cues": [
+        "C035",
+        "C037"
+      ],
+      "item_id": "I11",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:04:36"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Send the welcome email with first-day instructions to the new hire's personal email three business days before the start date, instead of to university email on the start date.",
+      "quote": "We want it to go to their personal email three business days before they start, with the first-day instructions.",
+      "quote_cue": "C039",
+      "context_cues": [
+        "C038",
+        "C040",
+        "C041"
+      ],
+      "item_id": "I12",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:04:55"
+    },
+    {
+      "kind": "decision",
+      "status": "confirmed",
+      "summary": "Confirms the existing three business day SLA on provisioning tasks.",
+      "quote": "Yeah, that's still right, three days.",
+      "quote_cue": "C043",
+      "context_cues": [
+        "C042"
+      ],
+      "item_id": "I13",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:05:31"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Maria will confirm with finance whether the form needs fund code instead of cost center, or both.",
+      "quote": "finance mentioned they might want fund code instead of cost center, or maybe both. Let me confirm with finance",
+      "quote_cue": "C045",
+      "context_cues": [
+        "C044",
+        "C046"
+      ],
+      "item_id": "I14",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:05:40"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "Provide a dashboard of at-risk requests (start date within three business days with incomplete fulfillment tasks).",
+      "quote": "We really need a dashboard that shows requests that are at risk",
+      "quote_cue": "C047",
+      "context_cues": [
+        "C049",
+        "C050"
+      ],
+      "item_id": "I15",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:05:58"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "The at-risk dashboard should be visible to HR onboarding and IT service management.",
+      "quote": "It should be visible to HR onboarding and IT service management.",
+      "quote_cue": "C048",
+      "context_cues": [
+        "C047"
+      ],
+      "item_id": "I16",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:06:15"
+    },
+    {
+      "kind": "decision",
+      "status": "parked",
+      "summary": "Offboarding is deferred to phase two.",
+      "quote": "Let's park offboarding for phase two.",
+      "quote_cue": "C052",
+      "context_cues": [
+        "C051",
+        "C053"
+      ],
+      "item_id": "I17",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:06:37"
+    }
+  ],
+  "changes": [
+    {
+      "item_id": "I01",
+      "action": "update",
+      "reason": "The customer said the security team decided only the hiring manager role and the HR onboarding team may see and submit the item, replacing access for all employees. Open question for review: which role or group identifies the HR onboarding team (it was not stated to be onboarding_admin).",
+      "quote": "only people with the hiring manager role, plus the HR onboarding team, should be able to see and submit it",
+      "quote_cue": "C007",
+      "context_cues": [
+        "C006",
+        "C008",
+        "C009"
+      ],
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:00:50",
+      "summary": "Restrict catalog item visibility and submission to users with the hiring manager role and the HR onboarding team, instead of all employees.",
+      "candidates": [
+        "STRY0010022",
+        "STRY0010122",
+        "STRY0010123",
+        "STRY0010125"
+      ],
+      "target_story": "STRY0010022",
+      "changes": {
+        "description": "As an IT service manager, I want the New Hire Onboarding catalog item to be available only to hiring managers and the HR onboarding team, so that new hire requests come through one place.",
+        "acceptance_criteria": [
+          "The New Hire Onboarding item appears in the Service Portal under IT Services.",
+          "Given a user with the hiring_manager role or a member of the HR onboarding team, when they open the item, they can view and submit it, with access restricted by user criteria on the catalog item.",
+          "Given a user who neither has the hiring_manager role nor belongs to the HR onboarding team, including students and guests, when they browse or search the Service Portal, they cannot see or submit the item."
+        ]
+      },
+      "change_id": "CHG-01",
+      "warnings": []
+    },
+    {
+      "item_id": "I02",
+      "action": "update",
+      "reason": "The customer said faculty hires also need department chair approval after the manager, only when Employment type is Faculty (C011\u2013C013). Open question: how is the department chair identified in ServiceNow (for example, from the cmn_department record)?",
+      "quote": "for faculty hires the department chair has to approve too, after the manager",
+      "quote_cue": "C011",
+      "context_cues": [
+        "C010",
+        "C012",
+        "C013"
+      ],
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:01:23",
+      "summary": "For faculty hires only, the department chair must also approve after the hiring manager's manager.",
+      "candidates": [
+        "STRY0010030",
+        "STRY0010032",
+        "STRY0010019",
+        "STRY0010120",
+        "STRY0010005"
+      ],
+      "target_story": "STRY0010030",
+      "changes": {
+        "acceptance_criteria": [
+          "On submit, an approval is sent to the requester's manager (from the sys_user record).",
+          "When Employment type is Faculty and the manager approves, an approval is then sent to the department chair.",
+          "When Employment type is not Faculty, no department chair approval is requested.",
+          "The request does not move to fulfillment until all required approvals are approved.",
+          "If rejected, the request closes as Closed Incomplete and the requester is notified."
+        ]
+      },
+      "change_id": "CHG-02",
+      "warnings": []
+    },
+    {
+      "item_id": "I04",
+      "action": "update",
+      "reason": "Sam Okafor (C018) said imaging and vendor delays require ten business days instead of five, so only the threshold in the first acceptance criterion changes.",
+      "quote": "we need ten business days. Five just doesn't work.",
+      "quote_cue": "C018",
+      "context_cues": [
+        "C017",
+        "C019"
+      ],
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:02:13",
+      "summary": "Change the laptop request lead time from five to ten business days before the start date.",
+      "candidates": [
+        "STRY0010048",
+        "STRY0010032",
+        "STRY0010126",
+        "STRY0010092"
+      ],
+      "target_story": "STRY0010048",
+      "changes": {
+        "acceptance_criteria": [
+          "If the start date is less than 10 business days after the submit date, the form shows an error and the laptop option is blocked.",
+          "The lead time uses the university business-day schedule.",
+          "HR onboarding admins can override the rule with a reason."
+        ]
+      },
+      "change_id": "CHG-03",
+      "warnings": []
+    },
+    {
+      "item_id": "I05",
+      "action": "new",
+      "reason": "No existing story covers loaner laptops or out-of-stock handling (C020\u2013C022). Open questions: how is out-of-stock status determined, and how is the swap triggered and tracked?",
+      "quote": "the hiring manager should be able to pick a loaner laptop on the form",
+      "quote_cue": "C020",
+      "context_cues": [
+        "C021",
+        "C022"
+      ],
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:02:25",
+      "summary": "Let the hiring manager opt for a loaner laptop on the form when the standard model is out of stock, to be swapped when the standard one arrives.",
+      "candidates": [
+        "STRY0010044",
+        "STRY0010052",
+        "STRY0010048",
+        "STRY0010137",
+        "STRY0010084"
+      ],
+      "new_story": {
+        "epic": "Hardware",
+        "short_description": "Offer a loaner laptop option when the standard model is out of stock",
+        "description": "As a hiring manager, I want to accept a loaner laptop on the request form when the standard model is out of stock, so that the new hire has a laptop on day one.",
+        "acceptance_criteria": [
+          "When the standard laptop model is out of stock, the catalog item form shows a checkbox variable for the hiring manager to accept a loaner laptop.",
+          "When the hiring manager selects the checkbox and submits the form, the loaner choice is recorded on the requested item (sc_req_item).",
+          "Given a requested item with a loaner accepted, when the standard laptop comes in, the loaner is swapped for the standard laptop."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-04",
+      "warnings": []
+    },
+    {
+      "item_id": "I08",
+      "action": "update",
+      "reason": "The customer changed account creation from the start date to two business days before it, with the account disabled until the start date (C029, confirmed in C030).",
+      "quote": "We want that two business days before the start date",
+      "quote_cue": "C029",
+      "context_cues": [
+        "C028",
+        "C030"
+      ],
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:03:36",
+      "summary": "Create the network account two business days before the start date, keep it disabled, and enable it on the morning of the start date.",
+      "candidates": [
+        "STRY0010040",
+        "STRY0010048",
+        "STRY0010032",
+        "STRY0010092"
+      ],
+      "target_story": "STRY0010040",
+      "changes": {
+        "description": "As an identity administrator, I want the network account created automatically two business days before the start date and kept disabled until the start date, so that new hires can log in at 8am on their first day.",
+        "acceptance_criteria": [
+          "The network account is created in a disabled state two business days before the start date.",
+          "The account is enabled on the morning of the start date, so that the new hire can log in at 8am.",
+          "The username follows the standard first initial + last name format.",
+          "The account is added to the default employee groups."
+        ]
+      },
+      "change_id": "CHG-05",
+      "warnings": [
+        "Doesn't name any ServiceNow artifact (catalog item, variable, role, flow, table...)"
+      ]
+    },
+    {
+      "item_id": "I09",
+      "action": "new",
+      "reason": "No existing story covers rehires. The customer said the old account must be reactivated rather than duplicated, and that the form needs a rehire field so the flow can branch.",
+      "quote": "If someone is a rehire, we need to reactivate their old account instead of creating a new one.",
+      "quote_cue": "C032",
+      "context_cues": [
+        "C031",
+        "C033"
+      ],
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:04:03",
+      "summary": "Reactivate a rehire's old account instead of creating a new one.",
+      "candidates": [
+        "STRY0010040",
+        "STRY0010036",
+        "STRY0010043",
+        "STRY0010063",
+        "STRY0010037"
+      ],
+      "new_story": {
+        "epic": "Accounts and identity",
+        "short_description": "Reactivate the existing account for rehires",
+        "description": "As an identity administrator, I want a rehire's old account reactivated instead of a new one created, so that the person does not end up with two usernames.",
+        "acceptance_criteria": [
+          "The onboarding request form has a rehire field.",
+          "When the rehire field indicates a rehire, the onboarding flow in Flow Designer follows a rehire branch that reactivates the person's old account.",
+          "When a rehire's request is processed, no new network account or second username is created for that person."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-06",
+      "warnings": []
+    },
+    {
+      "item_id": "I10",
+      "action": "new",
+      "reason": "No existing story covers rehires. The customer called a rehire field a must so the flow can reactivate the old account. Open questions: the field type, whether it is mandatory, and how the old account is identified.",
+      "quote": "We'd need a rehire field on the form so the flow can branch.",
+      "quote_cue": "C033",
+      "context_cues": [
+        "C032",
+        "C034"
+      ],
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:04:16",
+      "summary": "Add a rehire field to the form so the flow can branch.",
+      "candidates": [
+        "STRY0010007",
+        "STRY0010028",
+        "STRY0010004",
+        "STRY0010127",
+        "STRY0010041"
+      ],
+      "new_story": {
+        "epic": "New hire request",
+        "short_description": "Add rehire variable to the New Hire Onboarding form for flow branching",
+        "description": "As a hiring manager, I want to indicate on the onboarding request that the new hire is a rehire, so that their old account is reactivated instead of a second username being created.",
+        "acceptance_criteria": [
+          "The New Hire Onboarding catalog item has a variable that records whether the new hire is a rehire.",
+          "When a request is submitted, the onboarding flow in Flow Designer can branch on the rehire variable's value.",
+          "Given a request marked as a rehire, when the onboarding flow runs the account step, it follows the reactivate-existing-account path and does not create a new account."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-07",
+      "warnings": [
+        "Possible duplicate of STRY0010002 ('Add 'Preferred name' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010003 ('Add 'Job title' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010005 ('Add 'Department' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010006 ('Add 'Start date' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010007 ('Add 'Employment type' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010008 ('Add 'Building' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010009 ('Add 'Office or room number' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010010 ('Add 'Supervisor' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010011 ('Add 'Employee ID' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010012 ('Add 'Needs a desk phone' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010013 ('Add 'Work location' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010014 ('Add 'Personal phone number' variable to the New Hire Onboarding form')",
+        "Possible duplicate of STRY0010015 ('Add 'Expected end date' variable to the New Hire Onboarding form')"
+      ]
+    },
+    {
+      "item_id": "I12",
+      "action": "update",
+      "reason": "The customer changed the welcome email's recipient from university email to personal email and its timing from the start date to three business days before, with first-day instructions. STRY0010132 already covers bringing the personal email over from the HR record.",
+      "quote": "We want it to go to their personal email three business days before they start, with the first-day instructions.",
+      "quote_cue": "C039",
+      "context_cues": [
+        "C038",
+        "C040",
+        "C041"
+      ],
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:04:55",
+      "summary": "Send the welcome email with first-day instructions to the new hire's personal email three business days before the start date, instead of to university email on the start date.",
+      "candidates": [
+        "STRY0010081",
+        "STRY0010132",
+        "STRY0010014",
+        "STRY0010032",
+        "STRY0010048",
+        "STRY0010096"
+      ],
+      "target_story": "STRY0010081",
+      "changes": {
+        "acceptance_criteria": [
+          "A welcome email is sent three business days before the start date.",
+          "The email is sent to the new hire's personal email address.",
+          "The email includes the IT Service Desk contact information.",
+          "The email includes the first-day instructions."
+        ]
+      },
+      "change_id": "CHG-08",
+      "warnings": []
+    },
+    {
+      "item_id": "I15",
+      "action": "new",
+      "reason": "No existing story covers an at-risk request dashboard; the closest ones report on overdue tasks, SLA breaches or closed requests. The customer confirmed the filter in C049\u2013C050 (start date within three business days and any incomplete fulfillment task).",
+      "quote": "We really need a dashboard that shows requests that are at risk",
+      "quote_cue": "C047",
+      "context_cues": [
+        "C049",
+        "C050"
+      ],
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:05:58",
+      "summary": "Provide a dashboard of at-risk requests (start date within three business days with incomplete fulfillment tasks).",
+      "candidates": [
+        "STRY0010112",
+        "STRY0010116",
+        "STRY0010088",
+        "STRY0010048",
+        "STRY0010121",
+        "STRY0010032",
+        "STRY0010020"
+      ],
+      "new_story": {
+        "epic": "Reporting",
+        "short_description": "Dashboard of at-risk HR requests nearing start date with open tasks",
+        "description": "As an HR onboarding coordinator, I want a dashboard of requests whose start date is within three business days and that still have incomplete fulfillment tasks, so that my team no longer has to check for at-risk requests by hand every morning.",
+        "acceptance_criteria": [
+          "A ServiceNow dashboard for at-risk requests exists and is accessible to the HR team.",
+          "Given a request with a start date within three business days and at least one incomplete fulfillment task, when the dashboard is viewed, then the request is listed.",
+          "Given a request whose fulfillment tasks are all complete, when the dashboard is viewed, then the request is not listed.",
+          "Given a request with a start date more than three business days away, when the dashboard is viewed, then the request is not listed."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-09",
+      "warnings": []
+    },
+    {
+      "item_id": "I16",
+      "action": "new",
+      "reason": "No existing story covers an at-risk dashboard; the related reports cover other metrics. Requirements come from C047 (at-risk definition) and C048 (audience); \"within three days\" was given as an example (\"like\"), so the reviewer should confirm that threshold and whether it means calendar or business days.",
+      "quote": "It should be visible to HR onboarding and IT service management.",
+      "quote_cue": "C048",
+      "context_cues": [
+        "C047"
+      ],
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:06:15",
+      "summary": "The at-risk dashboard should be visible to HR onboarding and IT service management.",
+      "candidates": [
+        "STRY0010125",
+        "STRY0010123",
+        "STRY0010112",
+        "STRY0010110",
+        "STRY0010113",
+        "STRY0010140",
+        "STRY0010121"
+      ],
+      "new_story": {
+        "epic": "Reporting",
+        "short_description": "Dashboard: At-risk onboarding requests with open tasks near start date",
+        "description": "As an HR onboarding coordinator, I want a dashboard of at-risk onboarding requests, so that my team no longer has to check them by hand every morning.",
+        "acceptance_criteria": [
+          "A ServiceNow dashboard lists onboarding requests that are at risk.",
+          "Given an onboarding request has a start date within 3 days and at least one open task, when the dashboard is viewed, then the request is listed.",
+          "Given an onboarding request has no open tasks, when the dashboard is viewed, then the request is not listed.",
+          "The dashboard is shared with HR onboarding and IT service management."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-10",
+      "warnings": []
+    }
+  ],
+  "no_change": [
+    {
+      "item_id": "I07",
+      "action": "no_change",
+      "reason": "The customer confirmed that all laptops must go to the IT depot first for imaging and asset tagging, which STRY0010047 already covers. The consultant also noted that the depot process stays as is.",
+      "quote": "Everything has to come to the IT depot first for imaging and asset tagging.",
+      "quote_cue": "C025",
+      "context_cues": [
+        "C026",
+        "C027"
+      ],
+      "speaker": "Sam Okafor",
+      "side": "customer",
+      "time": "00:03:12",
+      "summary": "Confirms existing behavior: all laptops go to the IT depot first for imaging and asset tagging.",
+      "candidates": [
+        "STRY0010047",
+        "STRY0010051",
+        "STRY0010052",
+        "STRY0010001"
+      ],
+      "target_story": "STRY0010047"
+    },
+    {
+      "item_id": "I13",
+      "action": "no_change",
+      "reason": "The customer confirmed the three business day SLA on provisioning tasks, which STRY0010108 already states in its first acceptance criterion.",
+      "quote": "Yeah, that's still right, three days.",
+      "quote_cue": "C043",
+      "context_cues": [
+        "C042"
+      ],
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:05:31",
+      "summary": "Confirms the existing three business day SLA on provisioning tasks.",
+      "candidates": [
+        "STRY0010108",
+        "STRY0010116",
+        "STRY0010032",
+        "STRY0010048"
+      ],
+      "target_story": "STRY0010108"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Dev needs to check with the Provost's office whether adjuncts follow the same chair approval.",
+      "quote": "I need to check with the Provost's office before we decide.",
+      "quote_cue": "C015",
+      "context_cues": [
+        "C014",
+        "C016"
+      ],
+      "item_id": "I03",
+      "speaker": "Dev Patel",
+      "side": "customer",
+      "time": "00:01:50"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Maria will confirm with finance whether the form needs fund code instead of cost center, or both.",
+      "quote": "finance mentioned they might want fund code instead of cost center, or maybe both. Let me confirm with finance",
+      "quote_cue": "C045",
+      "context_cues": [
+        "C044",
+        "C046"
+      ],
+      "item_id": "I14",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:05:40"
+    }
+  ],
+  "not_stories": [
+    {
+      "kind": "idea",
+      "status": "superseded",
+      "summary": "Ship laptops to the home address for remote people.",
+      "quote": "I think we said ship to the home address for remote people.",
+      "quote_cue": "C024",
+      "context_cues": [
+        "C023",
+        "C025",
+        "C026"
+      ],
+      "item_id": "I06",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:03:05",
+      "why": "Reversed later in the meeting"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "A virtual agent chatbot to answer new hire questions is not for this phase.",
+      "quote": "Maybe someday. Not for this phase, we don't have the bandwidth to maintain it.",
+      "quote_cue": "C036",
+      "context_cues": [
+        "C035",
+        "C037"
+      ],
+      "item_id": "I11",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:04:36",
+      "why": "Parked for a later phase"
+    },
+    {
+      "kind": "decision",
+      "status": "parked",
+      "summary": "Offboarding is deferred to phase two.",
+      "quote": "Let's park offboarding for phase two.",
+      "quote_cue": "C052",
+      "context_cues": [
+        "C051",
+        "C053"
+      ],
+      "item_id": "I17",
+      "speaker": "Maria Gonzalez",
+      "side": "customer",
+      "time": "00:06:37",
+      "why": "Parked for a later phase"
+    }
+  ],
+  "dropped": []
+}

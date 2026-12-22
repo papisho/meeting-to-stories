@@ -50,17 +50,20 @@ class LLM:
         if self.replay:
             raise SystemExit(f"Replay mode: no cached response for this request ({path.name}). "
                              "The prompt or data changed since the recorded run.")
-        resp = self._get_client().messages.create(
-            model=self.model,
-            max_tokens=max_tokens,
-            temperature=0,
-            system=system,
-            tools=[tool],
-            tool_choice={"type": "tool", "name": tool["name"]},
-            messages=[{"role": "user", "content": user}],
-        )
-        self.calls += 1
-        block = next(b for b in resp.content if b.type == "tool_use")
+        sys_msg = system + f"\n\nAnswer only by calling the {tool['name']} tool."
+        block = None
+        for _ in range(2):
+            resp = self._get_client().messages.create(
+                model=self.model, max_tokens=max_tokens, system=sys_msg,
+                tools=[tool], tool_choice={"type": "auto"},
+                messages=[{"role": "user", "content": user}],
+            )
+            self.calls += 1
+            block = next((x for x in resp.content if x.type == "tool_use" and x.name == tool["name"]), None)
+            if block is not None:
+                break
+        if block is None:
+            raise SystemExit(f"Claude didn't call {tool['name']} after 2 tries.")
         path.write_text(json.dumps({"model": self.model, "tool": tool["name"], "output": block.input}, indent=2), encoding="utf-8")
         return block.input
 

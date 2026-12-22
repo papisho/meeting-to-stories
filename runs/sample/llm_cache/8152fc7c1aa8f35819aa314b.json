@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "Reporting",
+      "short_description": "Dashboard: At-risk onboarding requests with open tasks near start date",
+      "description": "As an HR onboarding coordinator, I want a dashboard of at-risk onboarding requests, so that my team no longer has to check them by hand every morning.",
+      "acceptance_criteria": [
+        "A ServiceNow dashboard lists onboarding requests that are at risk.",
+        "Given an onboarding request has a start date within 3 days and at least one open task, when the dashboard is viewed, then the request is listed.",
+        "Given an onboarding request has no open tasks, when the dashboard is viewed, then the request is not listed.",
+        "The dashboard is shared with HR onboarding and IT service management."
+      ]
+    },
+    "reason": "No existing story covers an at-risk dashboard; the related reports cover other metrics. Requirements come from C047 (at-risk definition) and C048 (audience); \"within three days\" was given as an example (\"like\"), so the reviewer should confirm that threshold and whether it means calendar or business days."
+  }
+}
