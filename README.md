@@ -11,7 +11,7 @@ Use AI only where judgment is needed, and make everything else plain code that d
 ```mermaid
 flowchart LR
     A[Parse transcript] --> B[Extract items]:::ai --> C[Check quotes] --> D[Find related stories]:::ai
-    D --> E[Propose change]:::ai --> F[Check story rules] --> G[Human review in Excel]:::human --> H[Apply approved only]
+    D --> E[Propose change]:::ai --> M[Merge duplicates]:::ai --> F[Check story rules] --> G[Human review in Excel]:::human --> H[Apply approved only]
     classDef ai fill:#EEEDFE,stroke:#534AB7
     classDef human fill:#E1F5EE,stroke:#0F6E56
 ```
@@ -26,14 +26,32 @@ Purple steps call Claude, green is a person, everything else is regular Python.
 | Route | code | Only confirmed items become proposals. Open questions go to their own list. Ideas, parked topics and reversed decisions go to a "Not stories" list with the reason |
 | 4. Find related | code + Claude | Keyword search (BM25) plus one Claude call that shortlists related stories from a compact index of the whole backlog |
 | 5. Propose | Claude | For each item: new story, update specific fields of one story, or no change. Story rules come from the skill file |
+| 5b. Merge | Claude + code | Merges proposals that describe the same change (new or update) into one. Claude groups them and writes the merged text; code checks the ids and targets and keeps every quote |
 | 6. Check rules | code | Story format, testable acceptance criteria, vague words, ServiceNow specifics, possible duplicates |
 | 7. Review | human | Excel workbook with a Review sheet: current vs proposed, the quote, and Approve / Edit / Reject |
-| 8. Apply | code | Writes only approved rows, logs every change, and adds a note on the story pointing back to the meeting |
+| 8. Apply | code | Writes only approved rows, logs every change, and adds a note on the story pointing back to the meeting. Refuses to write anything if two approved changes update the same story |
 
 ## Results
 
-<!-- RESULTS: filled in after the live run -->
-_Results from the recorded run go here._
+I ran it live 3 times on the test meeting with claude-sonnet-5-6. Each run fixed what the review of the last one found. The recorded run is in `runs/sample`, so `--replay` reproduces it for free; the older runs are in `runs/v1-first-run` and `runs/v2-second-run` for comparison.
+
+| Run | Expected changes caught | Traps avoided | Extra proposals | Follow-up questions | What changed |
+|---|---|---|---|---|---|
+| v1 | 10 / 10 | 5 / 5 | 2 | not tracked yet | first live run |
+| v2 | 10 / 10 | 5 / 5 | 1 | 2 | merge step for new stories, stricter acceptance criteria rules, follow-up questions go to their own sheet |
+| v3 | 10 / 10 | 5 / 5 | **0** | 5 | merge step also covers updates, `apply` blocks two changes to the same story |
+
+No quote was ever dropped by the quote check in a live run, but the tests plant a fake one to make sure it would be.
+
+What the reviews found, and what I did about it:
+
+- **v1 split one change into two stories.** The customer came back to rehires and the dashboard later in the meeting, so the agent wrote 2 stories for each. I added a merge step: one Claude call groups proposals that are the same work, and code checks the ids and keeps every quote as evidence.
+- **v1's duplicate warnings were noise.** It flagged 13 unrelated "Add ... variable" stories, because they share template words. The check now ignores those words.
+- **v1 wrote "3 days" when the meeting said "3 business days".** The story checker now flags days without "business" or "calendar".
+- **v2 overcorrected on questions.** Telling the agent to ask instead of guess gave 33 follow-up questions, which nobody would read. Capped it at 2 real blockers per story; v2 ended with 2.
+- **v2 had a worse bug: two updates to the same story.** Approving both meant the second silently undid the first. The merge step now covers updates too, and `apply` refuses to write if two approved changes hit one story. That's a code rule, so it holds even if the model misses the duplicate.
+
+The score stayed 10/10 the whole time; the improvements were in what a reviewer has to clean up. That's the part a score on a test meeting doesn't show, which is why every run also got a read-through of the actual stories.
 
 ## Try it
 
@@ -104,15 +122,23 @@ Since I wrote the transcript, I know what the right answers are (`data/answer_ke
 
 ## Limits and what I'd do next
 
-- I tested on one synthetic meeting that I wrote myself, so it's easier than real meetings. Next step would be a few real past meetings where consultants already wrote the "right" stories.
+- I tested on one synthetic meeting that I wrote myself, with an answer key I also wrote, so it's easier than a real meeting. Next step would be a few real past meetings where consultants already wrote the "right" stories.
+- Some acceptance criteria still depend on details the meeting didn't settle (like what "out of stock" means for the loaner laptop). Those show up as follow-up questions instead of guesses, but a person still has to answer them.
+- Merging is a judgment call by Claude. If it misses a duplicate, the checker warns and `apply` blocks conflicting updates, but the reviewer still has to reject one.
 - It doesn't handle several meetings over time yet (a later meeting reversing an earlier one).
 - Transcription errors on ServiceNow terms (CMDB, catalog item) could hurt matching; a small glossary would help.
-- Two proposals can touch the same story. The checker flags it, but doesn't merge them.
+- Excel stands in for ServiceNow here. The real version would write to `rm_story` through the ServiceNow connector or Table API (see the stack section above).
+
+## How I built it
+
+I used Claude to research the ServiceNow and Copilot Studio side and plan the design, and Claude Code to help write the code and review each live run against the stories. The design decisions, the test meeting, and reading the actual outputs were mine. That's also how I'd expect to work on this team: AI does the drafting, a person checks it, and code enforces the rules that can't be left to judgment.
 
 ## Project layout
 
 ```
-m2s/            the pipeline (parse, extract, verify, match, shortlist, propose, lint, review, apply, evaluate)
+m2s/            the pipeline (parse, extract, verify, match, shortlist, propose, merge, lint, review, apply, evaluate)
+  merge.py      merges proposals that describe the same change (new or update)
+  apply.py      writes approved rows only; refuses two approved changes to the same story
 skills/         servicenow-story-writer skill (rules + deterministic checker)
 data/           synthetic transcript, attendees, backlog, answer key
 scripts/        make_data.py (regenerates data/)
