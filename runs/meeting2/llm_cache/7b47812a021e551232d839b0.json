@@ -1,0 +1,16 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0020053",
+    "changes": {
+      "acceptance_criteria": [
+        "If the needed-by date is less than 5 business days after the submit date, the form shows an error.",
+        "The lead time uses the agency business-day schedule.",
+        "The stockroom lead can override the rule with a reason."
+      ]
+    },
+    "reason": "The customer said vendor delays require parts requests to have five business days of lead time instead of two (C018). Only the first acceptance criterion changes."
+  }
+}

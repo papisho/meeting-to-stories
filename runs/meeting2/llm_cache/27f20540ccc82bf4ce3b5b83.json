@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0020030",
+    "changes": {
+      "short_description": "Night supervisor approval for after-hours work orders",
+      "description": "As a night supervisor, I want to approve after-hours work orders, so that overnight jobs are reviewed before a crew is sent.",
+      "acceptance_criteria": [
+        "An after-hours work order (after the last run, when the night supervisor is on duty) creates an approval for the night supervisor.",
+        "The work order stays in Awaiting Approval until the night supervisor approves it, and no truck is sent before that approval.",
+        "If the night supervisor rejects it, the requester is notified and the work order closes.",
+        "When an after-hours work order is awaiting or has received night supervisor approval, members of the on-call dispatcher group can view the work order and its approval status.",
+        "When a day shift work order is submitted, no night supervisor approval is created."
+      ]
+    },
+    "open_questions": [
+      "How should ServiceNow identify the night supervisor on duty (a specific group, an on-call schedule, or a named person)?"
+    ],
+    "reason": "The customer said the night supervisor, not the on-call dispatcher, must approve after-hours jobs before a truck rolls, while dispatch keeps visibility. Day shift does not get this sign-off."
+  }
+}

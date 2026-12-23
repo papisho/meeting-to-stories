@@ -1,0 +1,21 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0020011",
+    "changes": {
+      "description": "As a facilities operations manager, I want the Facilities Work Order catalog item to be available only to shop leads and the service desk, so that repair requests come through one place.",
+      "acceptance_criteria": [
+        "The Facilities Work Order item appears in the Service Portal under Facilities.",
+        "When a shop lead or a service desk member is signed in, user criteria on the catalog item allow them to view and submit it.",
+        "When an authenticated employee who is neither a shop lead nor a service desk member is signed in, user criteria on the catalog item prevent them from viewing or submitting it.",
+        "Contractors without a Harborline login cannot see the item."
+      ]
+    },
+    "open_questions": [
+      "How are shop leads identified in ServiceNow (an existing group, role or user record attribute)?"
+    ],
+    "reason": "STRY0020011 covers visibility of this catalog item and currently lets any authenticated employee submit it. The customer decided that only shop leads and the service desk should be able to see and submit it."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0020076",
+    "changes": {
+      "acceptance_criteria": [
+        "Each P1 fleet breakdown work order has a 1 hour response SLA.",
+        "The SLA starts when the work order is assigned to Fleet Maintenance.",
+        "Breached P1 work orders are flagged on the Fleet Maintenance task list."
+      ]
+    },
+    "reason": "The customer asked for the P1 fleet breakdown response target to drop from 4 hours to 1 hour (C029). Only the first acceptance criterion changes."
+  }
+}

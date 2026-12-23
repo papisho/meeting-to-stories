@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "Reporting",
+      "short_description": "Show a dashboard of open P1 work orders past the response target",
+      "description": "As a service desk agent, I want a dashboard of P1 work orders that are still open after the response target, so that my team no longer has to check for them by hand every morning.",
+      "acceptance_criteria": [
+        "When a P1 work order is still open after its response target has passed, the ServiceNow dashboard lists it in a report built on the work order table and its response SLA.",
+        "When a work order is closed, is not P1, or has not passed its response target, the dashboard report does not list it.",
+        "Given a member of the service desk group, when they open the dashboard, they see the report of open P1 work orders past the response target.",
+        "Given a member of the Fleet Maintenance group, when they open the dashboard, they see the report of open P1 work orders past the response target."
+      ]
+    },
+    "reason": "No existing story provides this dashboard: STRY0020080 reports breaches over the last 30 days, and STRY0020076 only flags breached P1s on the Fleet Maintenance task list. The customer confirmed the scope and both audiences (C046\u2013C049)."
+  }
+}

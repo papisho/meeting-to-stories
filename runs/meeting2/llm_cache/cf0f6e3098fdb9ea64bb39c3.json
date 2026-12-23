@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "no_change",
+    "target_story": "STRY0020071",
+    "reason": "The customer confirmed the three business day SLA for routine facilities tasks, which STRY0020071 already states in acceptance criterion 1."
+  }
+}

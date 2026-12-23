@@ -1,0 +1,710 @@
+{
+  "transcript": "data2/transcript.vtt",
+  "stories": "data2/stories.xlsx",
+  "model": "claude-sonnet-5-6",
+  "items": [
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Restrict the catalog item, currently visible to all employees, so only shop leads and the service desk can see and submit it.",
+      "quote": "We decided only shop leads and the service desk should be able to see and submit it.",
+      "quote_cue": "C007",
+      "context_cues": [
+        "C006",
+        "C008",
+        "C009"
+      ],
+      "item_id": "I01",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:00:45"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "After-hours jobs require night supervisor sign-off before a truck rolls, with dispatch retaining visibility, instead of on-call dispatcher approval; day shift is not affected.",
+      "quote": "The night supervisor has to sign off before anyone rolls a truck. Dispatch can still see it",
+      "quote_cue": "C011",
+      "context_cues": [
+        "C010",
+        "C012",
+        "C013"
+      ],
+      "item_id": "I02",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:01:22"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Whether contractor crews working nights go through the same night supervisor sign-off; customer needs to check with procurement.",
+      "quote": "Contractors are a separate agreement. I need to check with procurement before we decide.",
+      "quote_cue": "C015",
+      "context_cues": [
+        "C014",
+        "C016"
+      ],
+      "item_id": "I03",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:01:56"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Parts request lead time increases from two to five business days before the needed-by date.",
+      "quote": "With the vendor delays we need five business days. Two just doesn't work.",
+      "quote_cue": "C018",
+      "context_cues": [
+        "C017",
+        "C019"
+      ],
+      "item_id": "I04",
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:02:16"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "When the assigned unit is in the shop, dispatch can select a spare pool vehicle on the form so the route still goes out, and swap back when the assigned unit is ready.",
+      "quote": "dispatch should be able to pick a spare pool vehicle on the form so the route still goes out",
+      "quote_cue": "C020",
+      "context_cues": [
+        "C021",
+        "C022"
+      ],
+      "item_id": "I05",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:02:28"
+    },
+    {
+      "kind": "idea",
+      "status": "superseded",
+      "summary": "Send repaired units straight back to the route yard for pull-out (later reversed).",
+      "quote": "I think we said send them back to the route yard so they can pull out from there.",
+      "quote_cue": "C024",
+      "context_cues": [
+        "C023",
+        "C025",
+        "C026"
+      ],
+      "item_id": "I06",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:03:05"
+    },
+    {
+      "kind": "decision",
+      "status": "confirmed",
+      "summary": "Confirms existing behavior: repaired units return to the central depot first, since units cannot yet be staged at route yards.",
+      "quote": "Everything still comes back to the central depot first so dispatch can put it on the board.",
+      "quote_cue": "C025",
+      "context_cues": [
+        "C026",
+        "C027"
+      ],
+      "item_id": "I07",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:03:15"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "Fleet Maintenance response target for P1 breakdowns drops from four hours to one hour.",
+      "quote": "We want that down to one hour. If a unit cannot run, four hours is a missed pull-out.",
+      "quote_cue": "C029",
+      "context_cues": [
+        "C028",
+        "C030"
+      ],
+      "item_id": "I08",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:03:44"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "For high voltage panel work, the tech must complete a lockout tagout checklist on the work order before anyone starts.",
+      "quote": "the tech has to complete a lockout tagout checklist on the work order before anyone starts",
+      "quote_cue": "C031",
+      "context_cues": [
+        "C032",
+        "C033"
+      ],
+      "item_id": "I09",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:03:56"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "A virtual agent chatbot for common facilities questions is not for this phase due to lack of people to maintain it.",
+      "quote": "Maybe someday. Not for this phase, we don't have the people to maintain it.",
+      "quote_cue": "C035",
+      "context_cues": [
+        "C034"
+      ],
+      "item_id": "I10",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:04:31"
+    },
+    {
+      "kind": "change_to_existing",
+      "status": "confirmed",
+      "summary": "When a work order closes, send the requester a text to their mobile in addition to the work email; the number is said to be on the user record.",
+      "quote": "We want a text message to their mobile as well, when the work order closes.",
+      "quote_cue": "C038",
+      "context_cues": [
+        "C037",
+        "C039",
+        "C040"
+      ],
+      "item_id": "I11",
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:04:47"
+    },
+    {
+      "kind": "decision",
+      "status": "confirmed",
+      "summary": "Confirms the existing three business day SLA for routine facilities tasks.",
+      "quote": "Yeah, that's still right, three days.",
+      "quote_cue": "C042",
+      "context_cues": [
+        "C041"
+      ],
+      "item_id": "I12",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:05:21"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Whether the form should use grant code instead of cost center, or both; customer to confirm with finance, story left as is for now.",
+      "quote": "finance mentioned they might want grant code instead of cost center, or maybe both. Let me confirm with finance",
+      "quote_cue": "C044",
+      "context_cues": [
+        "C043",
+        "C045"
+      ],
+      "item_id": "I13",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:05:30"
+    },
+    {
+      "kind": "new_requirement",
+      "status": "confirmed",
+      "summary": "Provide a dashboard of open P1 work orders past the response target, visible to the service desk and Fleet Maintenance.",
+      "quote": "We really need a dashboard that shows P1 work orders that are still open after the response target.",
+      "quote_cue": "C046",
+      "context_cues": [
+        "C047",
+        "C048",
+        "C049"
+      ],
+      "item_id": "I14",
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:05:51"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "Predictive maintenance with sensor alerts is parked for phase two.",
+      "quote": "Let's park predictive maintenance for phase two.",
+      "quote_cue": "C051",
+      "context_cues": [
+        "C050"
+      ],
+      "item_id": "I15",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:06:29"
+    }
+  ],
+  "changes": [
+    {
+      "item_id": "I01",
+      "action": "update",
+      "reason": "STRY0020011 covers visibility of this catalog item and currently lets any authenticated employee submit it. The customer decided that only shop leads and the service desk should be able to see and submit it.",
+      "quote": "We decided only shop leads and the service desk should be able to see and submit it.",
+      "quote_cue": "C007",
+      "context_cues": [
+        "C006",
+        "C008",
+        "C009"
+      ],
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:00:45",
+      "summary": "Restrict the catalog item, currently visible to all employees, so only shop leads and the service desk can see and submit it.",
+      "candidates": [
+        "STRY0020011",
+        "STRY0020088",
+        "STRY0020090",
+        "STRY0020087"
+      ],
+      "open_questions": [
+        "How are shop leads identified in ServiceNow (an existing group, role or user record attribute)?"
+      ],
+      "target_story": "STRY0020011",
+      "changes": {
+        "description": "As a facilities operations manager, I want the Facilities Work Order catalog item to be available only to shop leads and the service desk, so that repair requests come through one place.",
+        "acceptance_criteria": [
+          "The Facilities Work Order item appears in the Service Portal under Facilities.",
+          "When a shop lead or a service desk member is signed in, user criteria on the catalog item allow them to view and submit it.",
+          "When an authenticated employee who is neither a shop lead nor a service desk member is signed in, user criteria on the catalog item prevent them from viewing or submitting it.",
+          "Contractors without a Harborline login cannot see the item."
+        ]
+      },
+      "flags": [],
+      "change_id": "CHG-01",
+      "warnings": []
+    },
+    {
+      "item_id": "I02",
+      "action": "update",
+      "reason": "The customer said the night supervisor, not the on-call dispatcher, must approve after-hours jobs before a truck rolls, while dispatch keeps visibility. Day shift does not get this sign-off.",
+      "quote": "The night supervisor has to sign off before anyone rolls a truck. Dispatch can still see it",
+      "quote_cue": "C011",
+      "context_cues": [
+        "C010",
+        "C012",
+        "C013"
+      ],
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:01:22",
+      "summary": "After-hours jobs require night supervisor sign-off before a truck rolls, with dispatch retaining visibility, instead of on-call dispatcher approval; day shift is not affected.",
+      "candidates": [
+        "STRY0020030",
+        "STRY0020013",
+        "STRY0020061",
+        "STRY0020031"
+      ],
+      "open_questions": [
+        "How should ServiceNow identify the night supervisor on duty (a specific group, an on-call schedule, or a named person)?"
+      ],
+      "target_story": "STRY0020030",
+      "changes": {
+        "short_description": "Night supervisor approval for after-hours work orders",
+        "description": "As a night supervisor, I want to approve after-hours work orders, so that overnight jobs are reviewed before a crew is sent.",
+        "acceptance_criteria": [
+          "An after-hours work order (after the last run, when the night supervisor is on duty) creates an approval for the night supervisor.",
+          "The work order stays in Awaiting Approval until the night supervisor approves it, and no truck is sent before that approval.",
+          "If the night supervisor rejects it, the requester is notified and the work order closes.",
+          "When an after-hours work order is awaiting or has received night supervisor approval, members of the on-call dispatcher group can view the work order and its approval status.",
+          "When a day shift work order is submitted, no night supervisor approval is created."
+        ]
+      },
+      "flags": [],
+      "change_id": "CHG-02",
+      "warnings": []
+    },
+    {
+      "item_id": "I04",
+      "action": "update",
+      "reason": "The customer said vendor delays require parts requests to have five business days of lead time instead of two (C018). Only the first acceptance criterion changes.",
+      "quote": "With the vendor delays we need five business days. Two just doesn't work.",
+      "quote_cue": "C018",
+      "context_cues": [
+        "C017",
+        "C019"
+      ],
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:02:16",
+      "summary": "Parts request lead time increases from two to five business days before the needed-by date.",
+      "candidates": [
+        "STRY0020053",
+        "STRY0020008",
+        "STRY0020031",
+        "STRY0020067",
+        "STRY0020080"
+      ],
+      "open_questions": [],
+      "target_story": "STRY0020053",
+      "changes": {
+        "acceptance_criteria": [
+          "If the needed-by date is less than 5 business days after the submit date, the form shows an error.",
+          "The lead time uses the agency business-day schedule.",
+          "The stockroom lead can override the rule with a reason."
+        ]
+      },
+      "flags": [],
+      "change_id": "CHG-03",
+      "warnings": []
+    },
+    {
+      "item_id": "I05",
+      "action": "new",
+      "reason": "No existing story lets dispatch select a spare or swap back. STRY0020046 only records the original and spare units once a swap happens, and STRY0020085 only reports on spare usage.",
+      "quote": "dispatch should be able to pick a spare pool vehicle on the form so the route still goes out",
+      "quote_cue": "C020",
+      "context_cues": [
+        "C021",
+        "C022"
+      ],
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:02:28",
+      "summary": "When the assigned unit is in the shop, dispatch can select a spare pool vehicle on the form so the route still goes out, and swap back when the assigned unit is ready.",
+      "candidates": [
+        "STRY0020046",
+        "STRY0020085",
+        "STRY0020006",
+        "STRY0020038",
+        "STRY0020041"
+      ],
+      "open_questions": [
+        "How do we identify which vehicles are in the spare pool (for example, a flag or group on the vehicle record in the CMDB)?"
+      ],
+      "new_story": {
+        "epic": "Dispatch and scheduling",
+        "short_description": "Select a spare pool vehicle when the assigned unit is in the shop",
+        "description": "As a dispatcher, I want to select a spare pool vehicle on the form when the assigned unit is in the shop, so that the route still goes out.",
+        "acceptance_criteria": [
+          "When a dispatcher opens the work order form, a 'Use a spare pool vehicle' checkbox is shown.",
+          "When the dispatcher selects the checkbox because the assigned unit is in the shop, a field to select a spare pool vehicle is shown on the form.",
+          "When the dispatcher selects a spare pool vehicle and saves the form, the work order shows that vehicle as the unit for the route.",
+          "Given a spare pool vehicle is on the route and the assigned unit is ready, when the dispatcher swaps back and saves the form, the work order shows the assigned unit as the unit for the route."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-04",
+      "warnings": []
+    },
+    {
+      "item_id": "I08",
+      "action": "update",
+      "reason": "The customer asked for the P1 fleet breakdown response target to drop from 4 hours to 1 hour (C029). Only the first acceptance criterion changes.",
+      "quote": "We want that down to one hour. If a unit cannot run, four hours is a missed pull-out.",
+      "quote_cue": "C029",
+      "context_cues": [
+        "C028",
+        "C030"
+      ],
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:03:44",
+      "summary": "Fleet Maintenance response target for P1 breakdowns drops from four hours to one hour.",
+      "candidates": [
+        "STRY0020076",
+        "STRY0020080",
+        "STRY0020030",
+        "STRY0020091",
+        "STRY0020038"
+      ],
+      "open_questions": [],
+      "target_story": "STRY0020076",
+      "changes": {
+        "acceptance_criteria": [
+          "Each P1 fleet breakdown work order has a 1 hour response SLA.",
+          "The SLA starts when the work order is assigned to Fleet Maintenance.",
+          "Breached P1 work orders are flagged on the Fleet Maintenance task list."
+        ]
+      },
+      "flags": [],
+      "change_id": "CHG-05",
+      "warnings": []
+    },
+    {
+      "item_id": "I09",
+      "action": "new",
+      "reason": "The meeting set a mandatory safety step (C031, confirmed in C032) that no existing story covers. STRY0020070 only creates a Safety review task from the hazard flag and has no checklist or block on starting work.",
+      "quote": "the tech has to complete a lockout tagout checklist on the work order before anyone starts",
+      "quote_cue": "C031",
+      "context_cues": [
+        "C032",
+        "C033"
+      ],
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:03:56",
+      "summary": "For high voltage panel work, the tech must complete a lockout tagout checklist on the work order before anyone starts.",
+      "candidates": [
+        "STRY0020070",
+        "STRY0020018",
+        "STRY0020019",
+        "STRY0020027",
+        "STRY0020017",
+        "STRY0020060",
+        "STRY0020030"
+      ],
+      "open_questions": [
+        "Which steps must the lockout tagout checklist contain?",
+        "How should a work order be identified as high voltage panel work (for example, a new field on the request form, or a value set by the shop or dispatcher)?"
+      ],
+      "new_story": {
+        "epic": "Fulfillment tasks",
+        "short_description": "Require lockout tagout checklist before high voltage panel work starts",
+        "description": "As a technician, I want to complete a lockout tagout checklist on the work order before high voltage panel work starts, so that Safety has the record it needs to sign off.",
+        "acceptance_criteria": [
+          "When a work order is for work on a high voltage panel, a lockout tagout checklist is shown on the work order for the technician to complete.",
+          "Given a high voltage panel work order with an incomplete lockout tagout checklist, when anyone tries to move its fulfillment task (sc_task) to Work in Progress, ServiceNow blocks the change and shows a message that the checklist must be completed.",
+          "Given a high voltage panel work order with a completed lockout tagout checklist, when the technician moves its fulfillment task (sc_task) to Work in Progress, ServiceNow saves the change.",
+          "When a technician completes the lockout tagout checklist, the completed checklist stays on the work order record where Safety can view it."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-06",
+      "warnings": []
+    },
+    {
+      "item_id": "I11",
+      "action": "update",
+      "reason": "The customer asked for a text to the requester's mobile in addition to the completion email (C038\u2013C040), because night shift requesters often don't open work email until morning. This extends the existing completion notice story.",
+      "quote": "We want a text message to their mobile as well, when the work order closes.",
+      "quote_cue": "C038",
+      "context_cues": [
+        "C037",
+        "C039",
+        "C040"
+      ],
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:04:47",
+      "summary": "When a work order closes, send the requester a text to their mobile in addition to the work email; the number is said to be on the user record.",
+      "candidates": [
+        "STRY0020064",
+        "STRY0020012",
+        "STRY0020025",
+        "STRY0020026",
+        "STRY0020096"
+      ],
+      "open_questions": [],
+      "target_story": "STRY0020064",
+      "changes": {
+        "acceptance_criteria": [
+          "A completion email is sent when the work order moves to Closed Complete.",
+          "The email is sent to the requester's Harborline work email address.",
+          "The email includes the work order number and a short close note.",
+          "When the work order moves to Closed Complete, a ServiceNow notification also sends a text message to the mobile number on the requester's user record (sys_user)."
+        ]
+      },
+      "flags": [],
+      "change_id": "CHG-07",
+      "warnings": []
+    },
+    {
+      "item_id": "I14",
+      "action": "new",
+      "reason": "No existing story provides this dashboard: STRY0020080 reports breaches over the last 30 days, and STRY0020076 only flags breached P1s on the Fleet Maintenance task list. The customer confirmed the scope and both audiences (C046\u2013C049).",
+      "quote": "We really need a dashboard that shows P1 work orders that are still open after the response target.",
+      "quote_cue": "C046",
+      "context_cues": [
+        "C047",
+        "C048",
+        "C049"
+      ],
+      "speaker": "Nora Blake",
+      "side": "customer",
+      "time": "00:05:51",
+      "summary": "Provide a dashboard of open P1 work orders past the response target, visible to the service desk and Fleet Maintenance.",
+      "candidates": [
+        "STRY0020080",
+        "STRY0020069",
+        "STRY0020083",
+        "STRY0020076",
+        "STRY0020066"
+      ],
+      "open_questions": [],
+      "new_story": {
+        "epic": "Reporting",
+        "short_description": "Show a dashboard of open P1 work orders past the response target",
+        "description": "As a service desk agent, I want a dashboard of P1 work orders that are still open after the response target, so that my team no longer has to check for them by hand every morning.",
+        "acceptance_criteria": [
+          "When a P1 work order is still open after its response target has passed, the ServiceNow dashboard lists it in a report built on the work order table and its response SLA.",
+          "When a work order is closed, is not P1, or has not passed its response target, the dashboard report does not list it.",
+          "Given a member of the service desk group, when they open the dashboard, they see the report of open P1 work orders past the response target.",
+          "Given a member of the Fleet Maintenance group, when they open the dashboard, they see the report of open P1 work orders past the response target."
+        ]
+      },
+      "target_story": "",
+      "change_id": "CHG-08",
+      "warnings": []
+    }
+  ],
+  "no_change": [
+    {
+      "item_id": "I07",
+      "action": "no_change",
+      "reason": "The customer confirmed that repaired units still return to the central depot first so dispatch can put them on the board, which STRY0020037 already describes. The suggestion to do otherwise was withdrawn in the meeting.",
+      "quote": "Everything still comes back to the central depot first so dispatch can put it on the board.",
+      "quote_cue": "C025",
+      "context_cues": [
+        "C026",
+        "C027"
+      ],
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:03:15",
+      "summary": "Confirms existing behavior: repaired units return to the central depot first, since units cannot yet be staged at route yards.",
+      "candidates": [
+        "STRY0020037",
+        "STRY0020041",
+        "STRY0020068",
+        "STRY0020046"
+      ],
+      "open_questions": [],
+      "target_story": "STRY0020037"
+    },
+    {
+      "item_id": "I12",
+      "action": "no_change",
+      "reason": "The customer confirmed the three business day SLA for routine facilities tasks, which STRY0020071 already states in acceptance criterion 1.",
+      "quote": "Yeah, that's still right, three days.",
+      "quote_cue": "C042",
+      "context_cues": [
+        "C041"
+      ],
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:05:21",
+      "summary": "Confirms the existing three business day SLA for routine facilities tasks.",
+      "candidates": [
+        "STRY0020071",
+        "STRY0020031",
+        "STRY0020080",
+        "STRY0020053"
+      ],
+      "open_questions": [],
+      "target_story": "STRY0020071"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Whether contractor crews working nights go through the same night supervisor sign-off; customer needs to check with procurement.",
+      "quote": "Contractors are a separate agreement. I need to check with procurement before we decide.",
+      "quote_cue": "C015",
+      "context_cues": [
+        "C014",
+        "C016"
+      ],
+      "item_id": "I03",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:01:56"
+    },
+    {
+      "kind": "open_question",
+      "status": "tentative",
+      "summary": "Whether the form should use grant code instead of cost center, or both; customer to confirm with finance, story left as is for now.",
+      "quote": "finance mentioned they might want grant code instead of cost center, or maybe both. Let me confirm with finance",
+      "quote_cue": "C044",
+      "context_cues": [
+        "C043",
+        "C045"
+      ],
+      "item_id": "I13",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:05:30"
+    }
+  ],
+  "followups": [
+    {
+      "summary": "How are shop leads identified in ServiceNow (an existing group, role or user record attribute)?",
+      "speaker": "Agent",
+      "side": "while drafting CHG-01",
+      "time": "00:00:45",
+      "quote": "We decided only shop leads and the service desk should be able to see and submit it.",
+      "change_id": "CHG-01"
+    },
+    {
+      "summary": "How should ServiceNow identify the night supervisor on duty (a specific group, an on-call schedule, or a named person)?",
+      "speaker": "Agent",
+      "side": "while drafting CHG-02",
+      "time": "00:01:22",
+      "quote": "The night supervisor has to sign off before anyone rolls a truck. Dispatch can still see it",
+      "change_id": "CHG-02"
+    },
+    {
+      "summary": "How do we identify which vehicles are in the spare pool (for example, a flag or group on the vehicle record in the CMDB)?",
+      "speaker": "Agent",
+      "side": "while drafting CHG-04",
+      "time": "00:02:28",
+      "quote": "dispatch should be able to pick a spare pool vehicle on the form so the route still goes out",
+      "change_id": "CHG-04"
+    },
+    {
+      "summary": "Which steps must the lockout tagout checklist contain?",
+      "speaker": "Agent",
+      "side": "while drafting CHG-06",
+      "time": "00:03:56",
+      "quote": "the tech has to complete a lockout tagout checklist on the work order before anyone starts",
+      "change_id": "CHG-06"
+    },
+    {
+      "summary": "How should a work order be identified as high voltage panel work (for example, a new field on the request form, or a value set by the shop or dispatcher)?",
+      "speaker": "Agent",
+      "side": "while drafting CHG-06",
+      "time": "00:03:56",
+      "quote": "the tech has to complete a lockout tagout checklist on the work order before anyone starts",
+      "change_id": "CHG-06"
+    }
+  ],
+  "merges": [],
+  "skipped_merges": [],
+  "not_stories": [
+    {
+      "kind": "idea",
+      "status": "superseded",
+      "summary": "Send repaired units straight back to the route yard for pull-out (later reversed).",
+      "quote": "I think we said send them back to the route yard so they can pull out from there.",
+      "quote_cue": "C024",
+      "context_cues": [
+        "C023",
+        "C025",
+        "C026"
+      ],
+      "item_id": "I06",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:03:05",
+      "why": "Reversed later in the meeting"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "A virtual agent chatbot for common facilities questions is not for this phase due to lack of people to maintain it.",
+      "quote": "Maybe someday. Not for this phase, we don't have the people to maintain it.",
+      "quote_cue": "C035",
+      "context_cues": [
+        "C034"
+      ],
+      "item_id": "I10",
+      "speaker": "Amina Rahman",
+      "side": "customer",
+      "time": "00:04:31",
+      "why": "Parked for a later phase"
+    },
+    {
+      "kind": "idea",
+      "status": "parked",
+      "summary": "Predictive maintenance with sensor alerts is parked for phase two.",
+      "quote": "Let's park predictive maintenance for phase two.",
+      "quote_cue": "C051",
+      "context_cues": [
+        "C050"
+      ],
+      "item_id": "I15",
+      "speaker": "Luis Ortega",
+      "side": "customer",
+      "time": "00:06:29",
+      "why": "Parked for a later phase"
+    }
+  ],
+  "dropped": []
+}

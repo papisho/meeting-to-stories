@@ -1,0 +1,22 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "Dispatch and scheduling",
+      "short_description": "Select a spare pool vehicle when the assigned unit is in the shop",
+      "description": "As a dispatcher, I want to select a spare pool vehicle on the form when the assigned unit is in the shop, so that the route still goes out.",
+      "acceptance_criteria": [
+        "When a dispatcher opens the work order form, a 'Use a spare pool vehicle' checkbox is shown.",
+        "When the dispatcher selects the checkbox because the assigned unit is in the shop, a field to select a spare pool vehicle is shown on the form.",
+        "When the dispatcher selects a spare pool vehicle and saves the form, the work order shows that vehicle as the unit for the route.",
+        "Given a spare pool vehicle is on the route and the assigned unit is ready, when the dispatcher swaps back and saves the form, the work order shows the assigned unit as the unit for the route."
+      ]
+    },
+    "reason": "No existing story lets dispatch select a spare or swap back. STRY0020046 only records the original and spare units once a swap happens, and STRY0020085 only reports on spare usage.",
+    "open_questions": [
+      "How do we identify which vehicles are in the spare pool (for example, a flag or group on the vehicle record in the CMDB)?"
+    ]
+  }
+}

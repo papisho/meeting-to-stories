@@ -1,0 +1,175 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "record_items",
+  "output": {
+    "items": [
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Restrict the catalog item, currently visible to all employees, so only shop leads and the service desk can see and submit it.",
+        "quote": "We decided only shop leads and the service desk should be able to see and submit it.",
+        "quote_cue": "C007",
+        "context_cues": [
+          "C006",
+          "C008",
+          "C009"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "After-hours jobs require night supervisor sign-off before a truck rolls, with dispatch retaining visibility, instead of on-call dispatcher approval; day shift is not affected.",
+        "quote": "The night supervisor has to sign off before anyone rolls a truck. Dispatch can still see it",
+        "quote_cue": "C011",
+        "context_cues": [
+          "C010",
+          "C012",
+          "C013"
+        ]
+      },
+      {
+        "kind": "open_question",
+        "status": "tentative",
+        "summary": "Whether contractor crews working nights go through the same night supervisor sign-off; customer needs to check with procurement.",
+        "quote": "Contractors are a separate agreement. I need to check with procurement before we decide.",
+        "quote_cue": "C015",
+        "context_cues": [
+          "C014",
+          "C016"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Parts request lead time increases from two to five business days before the needed-by date.",
+        "quote": "With the vendor delays we need five business days. Two just doesn't work.",
+        "quote_cue": "C018",
+        "context_cues": [
+          "C017",
+          "C019"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "When the assigned unit is in the shop, dispatch can select a spare pool vehicle on the form so the route still goes out, and swap back when the assigned unit is ready.",
+        "quote": "dispatch should be able to pick a spare pool vehicle on the form so the route still goes out",
+        "quote_cue": "C020",
+        "context_cues": [
+          "C021",
+          "C022"
+        ]
+      },
+      {
+        "kind": "idea",
+        "status": "superseded",
+        "summary": "Send repaired units straight back to the route yard for pull-out (later reversed).",
+        "quote": "I think we said send them back to the route yard so they can pull out from there.",
+        "quote_cue": "C024",
+        "context_cues": [
+          "C023",
+          "C025",
+          "C026"
+        ]
+      },
+      {
+        "kind": "decision",
+        "status": "confirmed",
+        "summary": "Confirms existing behavior: repaired units return to the central depot first, since units cannot yet be staged at route yards.",
+        "quote": "Everything still comes back to the central depot first so dispatch can put it on the board.",
+        "quote_cue": "C025",
+        "context_cues": [
+          "C026",
+          "C027"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "Fleet Maintenance response target for P1 breakdowns drops from four hours to one hour.",
+        "quote": "We want that down to one hour. If a unit cannot run, four hours is a missed pull-out.",
+        "quote_cue": "C029",
+        "context_cues": [
+          "C028",
+          "C030"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "For high voltage panel work, the tech must complete a lockout tagout checklist on the work order before anyone starts.",
+        "quote": "the tech has to complete a lockout tagout checklist on the work order before anyone starts",
+        "quote_cue": "C031",
+        "context_cues": [
+          "C032",
+          "C033"
+        ]
+      },
+      {
+        "kind": "idea",
+        "status": "parked",
+        "summary": "A virtual agent chatbot for common facilities questions is not for this phase due to lack of people to maintain it.",
+        "quote": "Maybe someday. Not for this phase, we don't have the people to maintain it.",
+        "quote_cue": "C035",
+        "context_cues": [
+          "C034"
+        ]
+      },
+      {
+        "kind": "change_to_existing",
+        "status": "confirmed",
+        "summary": "When a work order closes, send the requester a text to their mobile in addition to the work email; the number is said to be on the user record.",
+        "quote": "We want a text message to their mobile as well, when the work order closes.",
+        "quote_cue": "C038",
+        "context_cues": [
+          "C037",
+          "C039",
+          "C040"
+        ]
+      },
+      {
+        "kind": "decision",
+        "status": "confirmed",
+        "summary": "Confirms the existing three business day SLA for routine facilities tasks.",
+        "quote": "Yeah, that's still right, three days.",
+        "quote_cue": "C042",
+        "context_cues": [
+          "C041"
+        ]
+      },
+      {
+        "kind": "open_question",
+        "status": "tentative",
+        "summary": "Whether the form should use grant code instead of cost center, or both; customer to confirm with finance, story left as is for now.",
+        "quote": "finance mentioned they might want grant code instead of cost center, or maybe both. Let me confirm with finance",
+        "quote_cue": "C044",
+        "context_cues": [
+          "C043",
+          "C045"
+        ]
+      },
+      {
+        "kind": "new_requirement",
+        "status": "confirmed",
+        "summary": "Provide a dashboard of open P1 work orders past the response target, visible to the service desk and Fleet Maintenance.",
+        "quote": "We really need a dashboard that shows P1 work orders that are still open after the response target.",
+        "quote_cue": "C046",
+        "context_cues": [
+          "C047",
+          "C048",
+          "C049"
+        ]
+      },
+      {
+        "kind": "idea",
+        "status": "parked",
+        "summary": "Predictive maintenance with sensor alerts is parked for phase two.",
+        "quote": "Let's park predictive maintenance for phase two.",
+        "quote_cue": "C051",
+        "context_cues": [
+          "C050"
+        ]
+      }
+    ]
+  }
+}

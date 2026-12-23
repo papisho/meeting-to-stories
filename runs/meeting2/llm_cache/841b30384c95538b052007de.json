@@ -1,0 +1,17 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "update",
+    "target_story": "STRY0020064",
+    "changes": {
+      "acceptance_criteria": [
+        "A completion email is sent when the work order moves to Closed Complete.",
+        "The email is sent to the requester's Harborline work email address.",
+        "The email includes the work order number and a short close note.",
+        "When the work order moves to Closed Complete, a ServiceNow notification also sends a text message to the mobile number on the requester's user record (sys_user)."
+      ]
+    },
+    "reason": "The customer asked for a text to the requester's mobile in addition to the completion email (C038\u2013C040), because night shift requesters often don't open work email until morning. This extends the existing completion notice story."
+  }
+}

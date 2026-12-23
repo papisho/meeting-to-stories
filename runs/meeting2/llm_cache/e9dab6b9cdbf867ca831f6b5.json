@@ -1,0 +1,23 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "new",
+    "new_story": {
+      "epic": "Fulfillment tasks",
+      "short_description": "Require lockout tagout checklist before high voltage panel work starts",
+      "description": "As a technician, I want to complete a lockout tagout checklist on the work order before high voltage panel work starts, so that Safety has the record it needs to sign off.",
+      "acceptance_criteria": [
+        "When a work order is for work on a high voltage panel, a lockout tagout checklist is shown on the work order for the technician to complete.",
+        "Given a high voltage panel work order with an incomplete lockout tagout checklist, when anyone tries to move its fulfillment task (sc_task) to Work in Progress, ServiceNow blocks the change and shows a message that the checklist must be completed.",
+        "Given a high voltage panel work order with a completed lockout tagout checklist, when the technician moves its fulfillment task (sc_task) to Work in Progress, ServiceNow saves the change.",
+        "When a technician completes the lockout tagout checklist, the completed checklist stays on the work order record where Safety can view it."
+      ]
+    },
+    "open_questions": [
+      "Which steps must the lockout tagout checklist contain?",
+      "How should a work order be identified as high voltage panel work (for example, a new field on the request form, or a value set by the shop or dispatcher)?"
+    ],
+    "reason": "The meeting set a mandatory safety step (C031, confirmed in C032) that no existing story covers. STRY0020070 only creates a Safety review task from the hazard flag and has no checklist or block on starting work."
+  }
+}

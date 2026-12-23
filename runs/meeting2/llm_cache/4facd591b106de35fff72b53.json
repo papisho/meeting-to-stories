@@ -1,0 +1,9 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "propose_change",
+  "output": {
+    "action": "no_change",
+    "target_story": "STRY0020037",
+    "reason": "The customer confirmed that repaired units still return to the central depot first so dispatch can put them on the board, which STRY0020037 already describes. The suggestion to do otherwise was withdrawn in the meeting."
+  }
+}

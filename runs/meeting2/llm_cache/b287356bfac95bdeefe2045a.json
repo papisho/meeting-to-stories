@@ -1,0 +1,77 @@
+{
+  "model": "claude-sonnet-5-6",
+  "tool": "shortlist_stories",
+  "output": {
+    "matches": [
+      {
+        "item_id": "I01",
+        "stories": [
+          "STRY0020011"
+        ]
+      },
+      {
+        "item_id": "I02",
+        "stories": [
+          "STRY0020030"
+        ]
+      },
+      {
+        "item_id": "I04",
+        "stories": [
+          "STRY0020053",
+          "STRY0020008"
+        ]
+      },
+      {
+        "item_id": "I05",
+        "stories": [
+          "STRY0020046",
+          "STRY0020085",
+          "STRY0020006"
+        ]
+      },
+      {
+        "item_id": "I07",
+        "stories": [
+          "STRY0020037"
+        ]
+      },
+      {
+        "item_id": "I08",
+        "stories": [
+          "STRY0020076",
+          "STRY0020080"
+        ]
+      },
+      {
+        "item_id": "I09",
+        "stories": [
+          "STRY0020070",
+          "STRY0020018",
+          "STRY0020019"
+        ]
+      },
+      {
+        "item_id": "I11",
+        "stories": [
+          "STRY0020064",
+          "STRY0020012"
+        ]
+      },
+      {
+        "item_id": "I12",
+        "stories": [
+          "STRY0020071"
+        ]
+      },
+      {
+        "item_id": "I14",
+        "stories": [
+          "STRY0020080",
+          "STRY0020069",
+          "STRY0020083"
+        ]
+      }
+    ]
+  }
+}
