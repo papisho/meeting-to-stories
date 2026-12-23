@@ -56,6 +56,13 @@ The score stayed 10/10 the whole time; the improvements were in what a reviewer 
 ## Try it
 
 ```bash
+# create virtual environment 
+py -m venv .venv  (for window users) 
+.\.venv\Scripts\Activate.ps1
+
+python3 -m venv .venv (for mac users)
+source .venv/bin/activate
+
 pip install -r requirements.txt
 
 # Replay the recorded run (no API key needed)
