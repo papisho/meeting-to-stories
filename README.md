@@ -91,7 +91,7 @@ python -m m2s apply output/review.xlsx
 pytest
 ```
 
-**Browser review desk (optional, no API key)** — recorded meeting 1 and meeting 2:
+**Browser review desk** — recorded meeting 1 and meeting 2, plus replay:
 
 Live: [meeting-to-stories.streamlit.app](https://meeting-to-stories.streamlit.app/)
 
@@ -100,7 +100,13 @@ pip install -r demo/requirements.txt
 streamlit run demo/app.py
 ```
 
-Open a recorded workshop, review the evidence, then apply approved rows to a session copy. You can also upload a `review.xlsx` that already has Decision values. The hosted app does not call Claude.
+Open a recorded workshop, add reviewer notes, filter the change list, and apply approved rows to a session copy. Apply waits if any row is still Not reviewed, unless you confirm. Each quote shows the cited transcript line and its neighbors. The Open questions tab builds a follow-up draft you can copy. After apply, the desk shows approved / edited / rejected / not reviewed counts.
+
+**Replay analysis** re-runs the recorded Claude steps in the browser and prints the same parse → extract → quote check → route → propose → merge → review log as the CLI. It uses the saved responses, so it makes 0 API calls. The hosted app stays on recorded review and replay.
+
+**Local live analyze.** Install the root requirements, put `ANTHROPIC_API_KEY` in `.env`, and run Streamlit from this repo. The landing page then shows **Analyze a workshop** for meeting 1, meeting 2, or an uploaded transcript, `stories.xlsx`, and optional `attendees.json`. Do not put the key in Streamlit Cloud secrets. The public app does not prompt for a key and does not show Analyze.
+
+You can also upload a `review.xlsx` that already has Decision values.
 
 Use your own files with `--transcript`, `--stories`, `--attendees`, and `--answer-key` (`none` to skip scoring). A plain `Name: text` transcript also works if you don't have a .vtt.
 

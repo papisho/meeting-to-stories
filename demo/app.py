@@ -1,13 +1,14 @@
-"""Consultant review desk for recorded meeting-to-stories runs. No API key.
+"""Consultant review desk for meeting-to-stories runs.
 
-The hosted app opens a recorded workshop, lets a person approve, edit, or reject
-each proposed change, then applies approved rows to a per-session copy of the
-backlog. Live Claude runs stay in the CLI.
+The hosted app opens a recorded workshop or replays a recorded analysis with no
+API key. A person approves, edits, or rejects each proposed change, then applies
+approved rows to a per-session copy of the backlog.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -21,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from m2s.apply import ConflictError, apply_review  # noqa: E402
+from m2s.parse import load_transcript  # noqa: E402
 
 DISPLAY_COLS = ["Short description", "Description", "Acceptance criteria", "State"]
 DECISIONS = ["Not reviewed", "Approve", "Edit", "Reject"]
@@ -32,6 +34,10 @@ WORKSHOPS = {
         "subtitle": "New hire IT onboarding workshop",
         "detail": "141 starter stories. Recorded meeting 1 run.",
         "run_dir": ROOT / "runs" / "sample",
+        "transcript": ROOT / "data" / "transcript.vtt",
+        "attendees": ROOT / "data" / "attendees.json",
+        "stories": ROOT / "data" / "stories.xlsx",
+        "answer_key": ROOT / "data" / "answer_key.json",
     },
     "meeting2": {
         "id": "meeting2",
@@ -39,6 +45,10 @@ WORKSHOPS = {
         "subtitle": "Facilities and fleet work orders",
         "detail": "103 starter stories. Recorded meeting 2 run.",
         "run_dir": ROOT / "runs" / "meeting2",
+        "transcript": ROOT / "data2" / "transcript.vtt",
+        "attendees": ROOT / "data2" / "attendees.json",
+        "stories": ROOT / "data2" / "stories.xlsx",
+        "answer_key": ROOT / "data2" / "answer_key.json",
     },
 }
 
@@ -93,9 +103,19 @@ def _init_state():
         "blocks": [],
         "decisions": {},
         "proposed": {},
+        "notes": {},
+        "utterances": [],
+        "pipeline_logs": [],
+        "api_calls": None,
+        "pipeline_mode": "",
+        "workshop_meta": None,
+        "source_run_dir": None,
         "apply_msg": "",
         "apply_err": "",
         "before_after": None,
+        "review_summary": None,
+        "apply_confirm": False,
+        "review_nonce": 0,
         "upload_msg": "",
         "upload_err": "",
         "upload_out": None,
@@ -105,10 +125,40 @@ def _init_state():
         st.session_state.setdefault(key, value)
 
 
+def _load_dotenv(path=ROOT / ".env"):
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+def _live_enabled():
+    _load_dotenv()
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def _current_meta():
+    meta = st.session_state.get("workshop_meta")
+    if meta:
+        return meta
+    return WORKSHOPS.get(st.session_state.get("workshop_id") or "", {})
+
+
+def _cleanup_temp(path):
+    if not path:
+        return
+    resolved = Path(path).resolve()
+    temp_root = Path(tempfile.gettempdir()).resolve()
+    if temp_root in resolved.parents or resolved == temp_root:
+        shutil.rmtree(resolved, ignore_errors=True)
+
+
 def _reset_to_landing():
-    work = st.session_state.get("workdir")
-    if work:
-        shutil.rmtree(work, ignore_errors=True)
+    _cleanup_temp(st.session_state.get("workdir"))
+    source = st.session_state.get("source_run_dir")
+    if source and Path(source).resolve() != Path(st.session_state.get("workdir") or "").resolve():
+        _cleanup_temp(source)
     for key in list(st.session_state.keys()):
         del st.session_state[key]
     _init_state()
@@ -141,11 +191,13 @@ def _parse_blocks(review_path: Path, run: dict):
                 "story": row[3],
                 "epic": row[2],
                 "quote": meta.get("quote", row[7] or ""),
+                "quote_cue": meta.get("quote_cue", ""),
                 "speaker": meta.get("speaker", ""),
                 "side": meta.get("side", ""),
                 "time": meta.get("time", row[9] or ""),
                 "reason": meta.get("reason", row[10] or ""),
                 "warnings": meta.get("warnings", []),
+                "note": row[13] or "",
                 "fields": [],
             }
         if cur and row[4]:
@@ -158,18 +210,54 @@ def _parse_blocks(review_path: Path, run: dict):
     return blocks
 
 
-def _open_workshop(workshop_id: str):
-    meta = WORKSHOPS[workshop_id]
+def _resolve_path(raw):
+    path = Path(raw)
+    return path if path.is_absolute() else ROOT / path
+
+
+def _load_workshop_transcript(run):
+    transcript = _resolve_path(run.get("transcript") or "")
+    attendees = transcript.parent / "attendees.json"
+    attendees_path = attendees if attendees.exists() else None
+    return [u.to_dict() for u in load_transcript(transcript, attendees_path)]
+
+
+def _open_run(
+    workshop_id: str,
+    run_dir: Path,
+    pipeline_logs=None,
+    api_calls=None,
+    pipeline_mode="",
+    workshop_meta=None,
+):
     work = Path(tempfile.mkdtemp(prefix="m2s-demo-"))
-    run = json.loads((meta["run_dir"] / "run.json").read_text(encoding="utf-8"))
-    shutil.copy(ROOT / run["stories"], work / "stories.xlsx")
-    shutil.copy(meta["run_dir"] / "review.xlsx", work / "review.xlsx")
+    run = json.loads((Path(run_dir) / "run.json").read_text(encoding="utf-8"))
+    stories_src = _resolve_path(run["stories"])
+    shutil.copy(stories_src, work / "stories.xlsx")
+    shutil.copy(Path(run_dir) / "review.xlsx", work / "review.xlsx")
+    transcript_src = _resolve_path(run["transcript"])
+    if transcript_src.exists():
+        shutil.copy(transcript_src, work / transcript_src.name)
+        run = {**run, "transcript": str(work / transcript_src.name)}
+        attendees_src = transcript_src.parent / "attendees.json"
+        if attendees_src.exists():
+            shutil.copy(attendees_src, work / "attendees.json")
     blocks = _parse_blocks(work / "review.xlsx", run)
+    utterances = _load_workshop_transcript(run)
     for key in list(st.session_state.keys()):
-        if str(key).startswith("dec-") or str(key).startswith("prop-"):
+        if (
+            str(key).startswith("dec-")
+            or str(key).startswith("prop-")
+            or str(key).startswith("note-")
+            or str(key).startswith("apply-confirm")
+            or str(key) == "followup-draft"
+            or str(key) == "change-kind-filter"
+            or str(key) == "not-reviewed-only"
+        ):
             del st.session_state[key]
     for block in blocks:
         st.session_state[f"dec-{block['change_id']}"] = "Not reviewed"
+        st.session_state[f"note-{block['change_id']}"] = block.get("note") or ""
     st.session_state.update(
         page="review",
         workshop_id=workshop_id,
@@ -181,9 +269,90 @@ def _open_workshop(workshop_id: str):
             b["change_id"]: {f["label"]: f["proposed"] for f in b["fields"]}
             for b in blocks
         },
+        notes={b["change_id"]: b.get("note") or "" for b in blocks},
+        utterances=utterances,
+        pipeline_logs=list(pipeline_logs or []),
+        api_calls=api_calls,
+        pipeline_mode=pipeline_mode,
+        workshop_meta=workshop_meta or WORKSHOPS.get(workshop_id),
+        source_run_dir=str(Path(run_dir)),
         apply_msg="",
         apply_err="",
         before_after=None,
+        review_summary=None,
+        apply_confirm=False,
+        review_nonce=int(st.session_state.get("review_nonce") or 0) + 1,
+    )
+
+
+def _open_workshop(workshop_id: str):
+    _open_run(workshop_id, WORKSHOPS[workshop_id]["run_dir"], workshop_meta=WORKSHOPS[workshop_id])
+
+
+def _replay_workshop(workshop_id: str):
+    from m2s.llm import DEFAULT_MODEL, LLM
+    from m2s.pipeline import run_pipeline
+
+    meta = WORKSHOPS[workshop_id]
+    work = Path(tempfile.mkdtemp(prefix="m2s-replay-"))
+    logs = []
+    llm = LLM(meta["run_dir"] / "llm_cache", model=DEFAULT_MODEL, replay=True)
+    run_pipeline(
+        llm,
+        meta["transcript"],
+        meta["stories"],
+        work,
+        attendees=meta["attendees"],
+        answer_key=meta["answer_key"],
+        log=logs.append,
+    )
+    logs.append(f"Claude API calls made: {llm.calls} (replay)")
+    _open_run(
+        workshop_id,
+        work,
+        pipeline_logs=logs,
+        api_calls=llm.calls,
+        pipeline_mode="replay",
+        workshop_meta=meta,
+    )
+
+
+def _copy_into(src, dest):
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(src, dest)
+    return dest
+
+
+def _analyze_live(transcript, stories, attendees, answer_key, meta):
+    from m2s.llm import DEFAULT_MODEL, LLM
+    from m2s.pipeline import run_pipeline
+
+    source = Path(tempfile.mkdtemp(prefix="m2s-live-"))
+    transcript_path = _copy_into(transcript, source / Path(transcript).name)
+    stories_path = _copy_into(stories, source / "stories.xlsx")
+    attendees_path = None
+    if attendees:
+        attendees_path = _copy_into(attendees, source / "attendees.json")
+    logs = []
+    llm = LLM(source / "llm_cache", model=DEFAULT_MODEL, replay=False)
+    run_pipeline(
+        llm,
+        transcript_path,
+        stories_path,
+        source,
+        attendees=attendees_path,
+        answer_key=answer_key,
+        log=logs.append,
+    )
+    logs.append(f"Claude API calls made: {llm.calls}")
+    _open_run(
+        meta["id"],
+        source,
+        pipeline_logs=logs,
+        api_calls=llm.calls,
+        pipeline_mode="live",
+        workshop_meta=meta,
     )
 
 
@@ -196,6 +365,8 @@ def _write_review(workdir: Path):
         dec = st.session_state["decisions"].get(cid)
         if dec and dec != "Not reviewed":
             ws.cell(row=row_start, column=13, value=dec)
+        note = st.session_state.get("notes", {}).get(cid, "")
+        ws.cell(row=row_start, column=14, value=note or None)
         props = st.session_state["proposed"].get(cid, {})
         r = row_start
         while r <= ws.max_row:
@@ -300,6 +471,34 @@ def _render_landing():
                 st.rerun()
 
     st.write("")
+    st.subheader("Replay analysis")
+    st.caption(
+        "Re-run the recorded Claude steps for a meeting. This uses the saved responses, "
+        "so it makes 0 API calls, then opens the review desk."
+    )
+    replay_cols = st.columns(2)
+    for col, meta in zip(replay_cols, WORKSHOPS.values()):
+        with col:
+            if st.button(f"Replay {meta['title']}", key=f"replay-{meta['id']}"):
+                try:
+                    with st.spinner(f"Replaying {meta['title']}..."):
+                        _replay_workshop(meta["id"])
+                    st.rerun()
+                except (Exception, SystemExit) as e:
+                    st.error(f"Could not replay this workshop: {e}")
+
+    if _live_enabled():
+        st.write("")
+        st.subheader("Analyze a workshop")
+        st.caption(
+            "Local only. Uses ANTHROPIC_API_KEY from .env to run Claude on a bundled "
+            "meeting or on files you upload, then opens the review desk."
+        )
+        if st.button("Analyze a workshop", type="primary"):
+            st.session_state["page"] = "analyze"
+            st.rerun()
+
+    st.write("")
     st.subheader("Already reviewed in Excel?")
     st.caption(
         "Upload a review workbook with Decision values filled in. "
@@ -311,8 +510,8 @@ def _render_landing():
 
     st.divider()
     st.caption(
-        "Live analysis stays in the command line (`python -m m2s run`). "
-        "This page is the human review step. Excel stands in for ServiceNow."
+        "Replay uses the recorded Claude responses and needs no API key. "
+        "Excel stands in for ServiceNow."
     )
 
 
@@ -321,8 +520,37 @@ def _reviewed_count():
     return sum(1 for v in decisions.values() if v and v != "Not reviewed")
 
 
+def _unfinished_count():
+    return sum(
+        1
+        for block in st.session_state.get("blocks") or []
+        if st.session_state.get("decisions", {}).get(block["change_id"], "Not reviewed")
+        in (None, "", "Not reviewed")
+    )
+
+
+def _unfinished_message(count):
+    if count == 1:
+        return "1 change is still Not reviewed."
+    return f"{count} changes are still Not reviewed."
+
+
+def _decision_counts():
+    counts = {"Approve": 0, "Edit": 0, "Reject": 0, "Not reviewed": 0}
+    for block in st.session_state.get("blocks") or []:
+        dec = st.session_state.get("decisions", {}).get(block["change_id"], "Not reviewed")
+        if dec not in counts:
+            dec = "Not reviewed"
+        counts[dec] += 1
+    return counts
+
+
+def _followup_count(run):
+    return len(run.get("questions") or []) + len(run.get("followups") or [])
+
+
 def _render_sidebar():
-    meta = WORKSHOPS.get(st.session_state.get("workshop_id") or "", {})
+    meta = _current_meta()
     with st.sidebar:
         st.markdown("**Meeting to Stories**")
         if meta:
@@ -336,10 +564,33 @@ def _render_sidebar():
         if st.session_state.get("page") == "review" and st.button("Reset this review"):
             workshop_id = st.session_state["workshop_id"]
             work = st.session_state.get("workdir")
+            source = st.session_state.get("source_run_dir")
+            logs = list(st.session_state.get("pipeline_logs") or [])
+            calls = st.session_state.get("api_calls")
+            mode = st.session_state.get("pipeline_mode") or ""
+            meta = _current_meta()
             if work:
                 shutil.rmtree(work, ignore_errors=True)
-            _open_workshop(workshop_id)
+            if mode in ("replay", "live") and source and Path(source).exists():
+                _open_run(
+                    workshop_id,
+                    Path(source),
+                    pipeline_logs=logs,
+                    api_calls=calls,
+                    pipeline_mode=mode,
+                    workshop_meta=meta,
+                )
+            else:
+                _open_workshop(workshop_id)
             st.rerun()
+
+
+def _quote_neighbors(cue_id):
+    rows = st.session_state.get("utterances") or []
+    idx = next((i for i, row in enumerate(rows) if row.get("id") == cue_id), None)
+    if idx is None:
+        return []
+    return rows[max(0, idx - 1) : idx + 2]
 
 
 def _render_change(block, index):
@@ -351,14 +602,28 @@ def _render_change(block, index):
             f"**Said by:** {_speaker_line(block['speaker'], block['side'], block['time'])}"
         )
         st.markdown(f'<div class="m2s-quote">"{block["quote"]}"</div>', unsafe_allow_html=True)
+        neighbors = _quote_neighbors(block.get("quote_cue") or "")
+        if neighbors:
+            cue = block.get("quote_cue") or ""
+            st.caption(f"Transcript context around {cue}")
+            for row in neighbors:
+                mark = "Cited line" if row.get("id") == cue else "Nearby line"
+                st.markdown(
+                    f"**{row.get('id')}** · {mark} · "
+                    f"{_speaker_line(row.get('speaker', ''), row.get('side', ''), row.get('start', ''))}"
+                )
+                st.write(row.get("text") or "")
         st.write(block["reason"])
         if block["warnings"]:
             st.warning("\n".join(f"- {w}" for w in block["warnings"]))
+        dec_key = f"dec-{cid}"
+        if dec_key not in st.session_state:
+            st.session_state[dec_key] = st.session_state["decisions"].get(cid, "Not reviewed")
         choice = st.radio(
             "Decision",
             options=DECISIONS,
             horizontal=True,
-            key=f"dec-{cid}",
+            key=dec_key,
         )
         st.session_state["decisions"][cid] = choice
         for field in block["fields"]:
@@ -368,13 +633,51 @@ def _render_change(block, index):
                 st.text(field["current"] or "(empty)")
             with right:
                 key = f"prop-{cid}-{field['label']}"
+                if key not in st.session_state:
+                    st.session_state[key] = st.session_state["proposed"][cid][field["label"]]
                 val = st.text_area(
                     f"Proposed {field['label']}",
-                    value=st.session_state["proposed"][cid][field["label"]],
                     height=140 if field["label"] == "Acceptance criteria" else 90,
                     key=key,
                 )
                 st.session_state["proposed"][cid][field["label"]] = val
+        note_key = f"note-{cid}"
+        if note_key not in st.session_state:
+            st.session_state[note_key] = st.session_state.get("notes", {}).get(cid, "")
+        note = st.text_area(
+            "Reviewer notes",
+            height=70,
+            key=note_key,
+        )
+        st.session_state.setdefault("notes", {})[cid] = note
+
+
+def _followup_draft(run, workshop_title):
+    rows = list(run.get("questions") or []) + list(run.get("followups") or [])
+    lines = [
+        f"Subject: Follow-up from the {workshop_title} workshop",
+        "",
+        "Hi,",
+        "",
+        "Thanks for the workshop. These items still need an answer before the stories can be finished:",
+        "",
+    ]
+    for i, q in enumerate(rows, 1):
+        lines.append(f"{i}. {q.get('summary', '')}")
+        who = _speaker_line(q.get("speaker", ""), q.get("side", ""), q.get("time", ""))
+        if who:
+            lines.append(f"   {who}")
+        if q.get("quote"):
+            lines.append(f'   "{q["quote"]}"')
+        lines.append("")
+    lines.extend(
+        [
+            "Please reply with the answers when you can. The backlog stays unchanged until then.",
+            "",
+            "Thanks",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def _render_questions(run):
@@ -388,6 +691,11 @@ def _render_questions(run):
         st.caption(_speaker_line(q.get("speaker", ""), q.get("side", ""), q.get("time", "")))
         if q.get("quote"):
             st.markdown(f'<div class="m2s-quote">"{q["quote"]}"</div>', unsafe_allow_html=True)
+    meta = _current_meta()
+    draft = _followup_draft(run, meta.get("title") or "workshop")
+    st.subheader("Follow-up draft")
+    st.caption("Copy this into email. Every open question and quote from this meeting is included.")
+    st.text_area("Follow-up draft", value=draft, height=320, key="followup-draft")
 
 
 def _render_not_stories(run):
@@ -435,6 +743,16 @@ def _render_dropped(run):
             )
 
 
+def _render_review_summary(summary):
+    st.subheader("Review summary")
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("Approved", summary["Approve"])
+    c2.metric("Edited", summary["Edit"])
+    c3.metric("Rejected", summary["Reject"])
+    c4.metric("Not reviewed", summary["Not reviewed"])
+    c5.metric("Follow-ups", summary["followups"])
+
+
 def _render_results(before, after, updated, created):
     st.subheader("Backlog changes")
     if not updated and not created:
@@ -473,7 +791,7 @@ def _download_pair(review_path: Path, updated_path: Path, prefix: str):
 
 
 def _render_review():
-    meta = WORKSHOPS[st.session_state["workshop_id"]]
+    meta = _current_meta()
     run = st.session_state["run"]
     workdir = st.session_state["workdir"]
     _render_header(
@@ -485,34 +803,88 @@ def _render_review():
     m2.metric("Open questions", len(run.get("questions") or []) + len(run.get("followups") or []))
     m3.metric("Left out", len(run.get("not_stories") or []))
     m4.metric("Already covered", len(run.get("no_change") or []))
+    logs = st.session_state.get("pipeline_logs") or []
+    if logs:
+        calls = st.session_state.get("api_calls")
+        mode = st.session_state.get("pipeline_mode") or "replay"
+        label = "Replay analysis" if mode == "replay" else "Analysis"
+        with st.expander(f"{label} log", expanded=True):
+            if calls is not None:
+                st.caption(f"Claude API calls made: {calls}" + (" (replay)" if mode == "replay" else ""))
+            st.code("\n".join(logs), language=None)
 
     tabs = st.tabs(["Changes", "Open questions", "Not stories", "No change", "Dropped by checks"])
     with tabs[0]:
-        for i, block in enumerate(st.session_state["blocks"]):
+        f1, f2 = st.columns([2, 1])
+        with f1:
+            kind = st.radio(
+                "Show",
+                options=["All", "Update", "New"],
+                horizontal=True,
+                key="change-kind-filter",
+            )
+        with f2:
+            only_open = st.checkbox("Not reviewed only", key="not-reviewed-only")
+        visible = []
+        for block in st.session_state["blocks"]:
+            action = str(block.get("action") or "").lower()
+            if kind == "Update" and action != "update":
+                continue
+            if kind == "New" and action != "new":
+                continue
+            dec = st.session_state["decisions"].get(block["change_id"], "Not reviewed")
+            if only_open and dec not in (None, "", "Not reviewed"):
+                continue
+            visible.append(block)
+        if not visible:
+            st.info("No changes match these filters.")
+        for i, block in enumerate(visible):
             _render_change(block, i)
+        unfinished = _unfinished_count()
+        can_apply = True
+        if unfinished:
+            st.warning(_unfinished_message(unfinished))
+            can_apply = st.checkbox(
+                "Apply anyway with unfinished reviews",
+                key=f"apply-confirm-{st.session_state.get('review_nonce', 0)}",
+            )
+        elif "still Not reviewed" in (st.session_state.get("apply_err") or ""):
+            st.session_state["apply_err"] = ""
         if st.button("Apply approved changes", type="primary"):
             st.session_state["apply_msg"] = ""
             st.session_state["apply_err"] = ""
             st.session_state["before_after"] = None
-            try:
-                _write_review(workdir)
-                out = workdir / "stories_updated.xlsx"
-                counts, before, after, updated, created = _apply_workbook(
-                    workdir / "review.xlsx", out, source_label="review desk"
+            st.session_state["review_summary"] = None
+            if unfinished and not can_apply:
+                st.session_state["apply_err"] = (
+                    f"{_unfinished_message(unfinished)} "
+                    "Decide each change, or confirm that you want to apply anyway."
                 )
-                story_word = "story" if len(updated) == 1 else "stories"
-                st.session_state["apply_msg"] = (
-                    f"Applied {counts['applied']}, rejected {counts['rejected']}, "
-                    f"not reviewed {counts['not_reviewed']}. "
-                    f"Updated {len(updated)} {story_word}; {len(created)} new."
-                )
-                st.session_state["before_after"] = (before, after, updated, created)
-            except ConflictError as e:
-                st.session_state["apply_err"] = str(e)
+            else:
+                try:
+                    _write_review(workdir)
+                    out = workdir / "stories_updated.xlsx"
+                    counts, before, after, updated, created = _apply_workbook(
+                        workdir / "review.xlsx", out, source_label="review desk"
+                    )
+                    story_word = "story" if len(updated) == 1 else "stories"
+                    st.session_state["apply_msg"] = (
+                        f"Applied {counts['applied']}, rejected {counts['rejected']}, "
+                        f"not reviewed {counts['not_reviewed']}. "
+                        f"Updated {len(updated)} {story_word}; {len(created)} new."
+                    )
+                    st.session_state["before_after"] = (before, after, updated, created)
+                    summary = _decision_counts()
+                    summary["followups"] = _followup_count(run)
+                    st.session_state["review_summary"] = summary
+                except ConflictError as e:
+                    st.session_state["apply_err"] = str(e)
         if st.session_state.get("apply_err"):
             st.error(st.session_state["apply_err"])
         if st.session_state.get("apply_msg"):
             st.success(st.session_state["apply_msg"])
+        if st.session_state.get("review_summary"):
+            _render_review_summary(st.session_state["review_summary"])
         if st.session_state.get("before_after"):
             before, after, updated, created = st.session_state["before_after"]
             _render_results(before, after, updated, created)
@@ -580,8 +952,74 @@ def _render_upload():
         st.rerun()
 
 
+def _render_analyze():
+    if not _live_enabled():
+        st.session_state["page"] = "landing"
+        st.rerun()
+        return
+    _render_header(
+        "Analyze a workshop",
+        "Local Claude run. Pick a bundled meeting or upload a transcript and backlog. "
+        "The review desk opens when the analysis finishes.",
+    )
+    source = st.radio(
+        "Workshop source",
+        options=["Kestrel Valley University", "Harborline Transit", "Upload my files"],
+        key="analyze-source",
+    )
+    transcript = stories = attendees = answer_key = None
+    meta = None
+    if source == "Upload my files":
+        transcript_file = st.file_uploader("Transcript (.vtt or plain text)", type=["vtt", "txt"])
+        stories_file = st.file_uploader("Backlog stories.xlsx", type=["xlsx"])
+        attendees_file = st.file_uploader("Optional attendees.json", type=["json"])
+        ready = bool(transcript_file and stories_file)
+        meta = {
+            "id": "custom",
+            "title": "Uploaded workshop",
+            "subtitle": (transcript_file.name if transcript_file else "Custom transcript"),
+            "detail": "Live analysis of uploaded files.",
+        }
+    else:
+        workshop_id = "sample" if source.startswith("Kestrel") else "meeting2"
+        bundled = WORKSHOPS[workshop_id]
+        transcript = bundled["transcript"]
+        stories = bundled["stories"]
+        attendees = bundled["attendees"]
+        answer_key = bundled["answer_key"]
+        meta = bundled
+        ready = True
+        st.caption(bundled["detail"])
+
+    if st.button("Run analysis", type="primary", disabled=not ready):
+        work = Path(tempfile.mkdtemp(prefix="m2s-upload-src-"))
+        try:
+            if source == "Upload my files":
+                transcript = work / (transcript_file.name or "transcript.vtt")
+                transcript.write_bytes(transcript_file.getvalue())
+                stories = work / "stories.xlsx"
+                stories.write_bytes(stories_file.getvalue())
+                attendees = None
+                if attendees_file:
+                    attendees = work / "attendees.json"
+                    attendees.write_bytes(attendees_file.getvalue())
+                answer_key = None
+            with st.spinner("Running Claude on this workshop..."):
+                _analyze_live(transcript, stories, attendees, answer_key, meta)
+            st.rerun()
+        except (Exception, SystemExit) as e:
+            st.error(f"Could not analyze this workshop: {e}")
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+
+    if st.button("Back to workshops"):
+        _reset_to_landing()
+        st.rerun()
+
+
 st.set_page_config(page_title="Meeting to Stories", layout="wide")
 st.markdown(CSS, unsafe_allow_html=True)
+_load_dotenv()
 _init_state()
 
 page = st.session_state["page"]
@@ -594,5 +1032,7 @@ elif page == "review":
     _render_review()
 elif page == "upload":
     _render_upload()
+elif page == "analyze":
+    _render_analyze()
 else:
     _render_landing()
