@@ -1,0 +1,22 @@
+{
+  "Elena Voss": {
+    "side": "consultant",
+    "title": "Engagement lead"
+  },
+  "Marcus Chen": {
+    "side": "consultant",
+    "title": "ServiceNow developer"
+  },
+  "Amina Rahman": {
+    "side": "customer",
+    "title": "Facilities Operations Manager, Harborline Transit"
+  },
+  "Luis Ortega": {
+    "side": "customer",
+    "title": "Fleet Supervisor, Harborline Transit"
+  },
+  "Nora Blake": {
+    "side": "customer",
+    "title": "Service Desk Lead, Harborline Transit"
+  }
+}

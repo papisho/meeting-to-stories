@@ -1,0 +1,221 @@
+WEBVTT
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/12-0
+00:00:03.120 --> 00:00:09.658
+<v Elena Voss>Okay I think we're recording. Thanks for making time, I know the morning pull-out is always tight.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/13-0
+00:00:10.786 --> 00:00:15.017
+<v Nora Blake>Yeah, the radio has been quiet for once, which I'll take.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/14-0
+00:00:16.713 --> 00:00:20.559
+<v Luis Ortega>Same here. Coffee's still hot, so we're doing all right.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/15-0
+00:00:22.961 --> 00:00:32.192
+<v Elena Voss>Good. Today we walk the starter stories for facilities and fleet work orders and catch anything that changed. Marcus is here for the build.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/16-0
+00:00:33.817 --> 00:00:35.217
+<v Marcus Chen>Hi all.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/17-0
+00:00:36.560 --> 00:00:45.406
+<v Elena Voss>First, who can even open the request. Right now the catalog item is visible to every employee. Is that still what you want?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/18-0
+00:00:45.960 --> 00:00:58.267
+<v Amina Rahman>No. We decided only shop leads and the service desk should be able to see and submit it. Everyone else was opening tickets for burnt-out lamps in rooms they don't work in.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/19-0
+00:00:59.641 --> 00:01:06.180
+<v Nora Blake>Yeah, last month we had a pile of those and the shops lost a morning sorting them.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/20-0
+00:01:08.631 --> 00:01:13.631
+<v Marcus Chen>Got it, so we'd restrict it with user criteria on the catalog item.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/21-0
+00:01:14.988 --> 00:01:21.141
+<v Elena Voss>Okay, after-hours jobs. Today the story sends those to the on-call dispatcher and that's the approval.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/22-0
+00:01:22.128 --> 00:01:33.666
+<v Luis Ortega>That's not enough. The night supervisor has to sign off before anyone rolls a truck. Dispatch can still see it, but the night supervisor is the one who says yes.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/23-0
+00:01:34.283 --> 00:01:38.898
+<v Elena Voss>And that extra sign-off is only for after-hours, not for day shift?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/24-0
+00:01:40.848 --> 00:01:46.617
+<v Luis Ortega>Right, only after the last run, when the night supervisor is the one on duty.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/25-0
+00:01:48.546 --> 00:01:54.700
+<v Elena Voss>What about contractor crews that work nights for us, do they go through the same sign-off?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/26-0
+00:01:56.053 --> 00:02:02.976
+<v Amina Rahman>Honestly I don't know. Contractors are a separate agreement. I need to check with procurement before we decide.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/27-0
+00:02:04.798 --> 00:02:07.875
+<v Elena Voss>Okay, I'll put that down as a question.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/28-0
+00:02:09.311 --> 00:02:16.234
+<v Elena Voss>Parts. The story says a parts request has to come in two business days before the needed-by date.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/29-0
+00:02:16.986 --> 00:02:23.909
+<v Nora Blake>Yeah, that's not enough anymore. With the vendor delays we need five business days. Two just doesn't work.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/30-0
+00:02:26.303 --> 00:02:27.842
+<v Elena Voss>Five business days, okay.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/31-0
+00:02:28.937 --> 00:02:39.707
+<v Luis Ortega>And when the assigned unit is in the shop, dispatch should be able to pick a spare pool vehicle on the form so the route still goes out.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/32-0
+00:02:41.525 --> 00:02:48.448
+<v Marcus Chen>So like a checkbox on the form, use a spare pool vehicle if the assigned unit is down?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/33-0
+00:02:50.759 --> 00:02:55.759
+<v Luis Ortega>Yeah, exactly. And when the assigned unit is ready we swap it back.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/34-0
+00:02:57.727 --> 00:03:05.035
+<v Elena Voss>Makes sense. And returns, I think last time someone mentioned sending repaired units straight back to the route yard?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/35-0
+00:03:05.990 --> 00:03:13.298
+<v Amina Rahman>Yeah I think we said send them back to the route yard so they can pull out from there.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/36-0
+00:03:15.013 --> 00:03:26.936
+<v Luis Ortega>Hmm. Actually no, scratch that. Everything still comes back to the central depot first so dispatch can put it on the board. We can't stage units at the route yards yet.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/37-0
+00:03:27.436 --> 00:03:30.897
+<v Amina Rahman>Oh right, yeah. Depot first. Forget what I said.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/38-0
+00:03:33.057 --> 00:03:35.365
+<v Elena Voss>Okay so depot stays as is.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/39-0
+00:03:36.806 --> 00:03:41.806
+<v Elena Voss>Next, P1 breakdowns. The current story gives Fleet Maintenance four hours to respond.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/40-0
+00:03:44.104 --> 00:03:51.027
+<v Luis Ortega>We want that down to one hour. If a unit cannot run, four hours is a missed pull-out.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/41-0
+00:03:52.109 --> 00:03:55.571
+<v Marcus Chen>One hour response on P1 fleet breakdowns. Got it.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/42-0
+00:03:56.361 --> 00:04:07.515
+<v Amina Rahman>Oh, and high voltage. If the work is on a high voltage panel, the tech has to complete a lockout tagout checklist on the work order before anyone starts.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/43-0
+00:04:09.006 --> 00:04:14.775
+<v Nora Blake>Yeah that's a must. Safety will not sign off without that checklist on the record.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/44-0
+00:04:16.181 --> 00:04:19.258
+<v Elena Voss>Okay, lockout tagout on the work order, noted.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/45-0
+00:04:20.959 --> 00:04:29.420
+<v Elena Voss>While we're on intake, one idea, we could also add a chatbot later that answers common facilities questions, like a virtual agent.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/46-0
+00:04:31.069 --> 00:04:36.454
+<v Amina Rahman>Maybe someday. Not for this phase, we don't have the people to maintain it.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/47-0
+00:04:38.488 --> 00:04:39.888
+<v Elena Voss>Totally fair.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/48-0
+00:04:41.857 --> 00:04:46.857
+<v Elena Voss>Notifications. Right now the completion notice goes to the requester's Harborline work email.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/49-0
+00:04:47.586 --> 00:04:59.894
+<v Nora Blake>That's a problem on the night shift because half the requesters never open that inbox until morning. We want a text message to their mobile as well, when the work order closes.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/50-0
+00:05:00.720 --> 00:05:06.874
+<v Marcus Chen>Work email plus a text to the mobile number. Do we have the mobile from HR?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/51-0
+00:05:08.056 --> 00:05:12.671
+<v Nora Blake>Yeah, it's on the user record, it should already be in ServiceNow.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/52-0
+00:05:14.738 --> 00:05:20.892
+<v Elena Voss>Okay. Then for routine facilities tasks, the SLA is three business days. Is that still right?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/53-0
+00:05:21.632 --> 00:05:23.940
+<v Amina Rahman>Yeah, that's still right, three days.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/54-0
+00:05:25.324 --> 00:05:28.785
+<v Elena Voss>And on the form there's a cost center field.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/55-0
+00:05:30.694 --> 00:05:41.078
+<v Amina Rahman>So, finance mentioned they might want grant code instead of cost center, or maybe both. Let me confirm with finance and get back to you on that.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/56-0
+00:05:43.555 --> 00:05:49.709
+<v Elena Voss>Okay, I'll leave the story as is for now and put it on the questions list.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/57-0
+00:05:51.747 --> 00:06:04.440
+<v Nora Blake>One more thing for the desk. We really need a dashboard that shows P1 work orders that are still open after the response target. My team is checking that by hand every morning.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/58-0
+00:06:05.779 --> 00:06:11.932
+<v Amina Rahman>Yeah, plus one on that. It should be visible to the service desk and Fleet Maintenance.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/59-0
+00:06:12.658 --> 00:06:19.582
+<v Marcus Chen>So a dashboard of open P1 work orders that have passed the response target, for those two groups.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/60-0
+00:06:21.213 --> 00:06:22.613
+<v Nora Blake>Exactly.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/61-0
+00:06:23.670 --> 00:06:27.901
+<v Elena Voss>What about predictive maintenance? We had a placeholder for sensor alerts.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/62-0
+00:06:29.980 --> 00:06:36.134
+<v Luis Ortega>Let's park predictive maintenance for phase two. We need to get the work orders right first.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/63-0
+00:06:38.025 --> 00:06:41.102
+<v Elena Voss>Works for me. Anything else before we wrap?</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/64-0
+00:06:42.170 --> 00:06:44.478
+<v Luis Ortega>I think that's it from me.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/65-0
+00:06:46.922 --> 00:06:48.322
+<v Amina Rahman>Same. Thanks everyone.</v>
+
+5b61dc0e-4a9a-547b-6966-0ca01f4d39e6/66-0
+00:06:48.799 --> 00:06:53.415
+<v Elena Voss>Thanks all, I'll send a summary and the open questions after this.</v>
