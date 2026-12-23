@@ -55,31 +55,50 @@ The score stayed 10/10 the whole time; the improvements were in what a reviewer 
 
 ## Try it
 
-```bash
-# create virtual environment 
-py -m venv .venv  (for window users) 
+**Windows (PowerShell)**
+
+```powershell
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-python3 -m venv .venv (for mac users)
-source .venv/bin/activate
-
 pip install -r requirements.txt
 
-# Replay the recorded run (no API key needed)
+# Replay the recorded workshop run (no API key)
 python -m m2s run --replay runs/sample
 
-# Or run it live with Claude
-cp .env.example .env        # then put your ANTHROPIC_API_KEY in .env
+# Or run meeting 1 live with Claude
+Copy-Item .env.example .env   # then set ANTHROPIC_API_KEY
 python -m m2s run
 
-# Open output/review.xlsx, set Decision on a few rows, save, then:
-python -m m2s apply output/review.xlsx       # -> output/stories_updated.xlsx
+python -m m2s apply output/review.xlsx
 
-# Tests for the code-only parts (no API key needed)
 pytest
 ```
 
-Use your own files with `--transcript`, `--stories` and `--attendees`. A plain `Name: text` transcript also works if you don't have a .vtt.
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m m2s run --replay runs/sample
+
+cp .env.example .env
+python -m m2s run
+
+python -m m2s apply output/review.xlsx
+
+pytest
+```
+
+**Browser review demo (optional, no API key)** — replays `runs/sample` only:
+
+```powershell
+pip install -r demo/requirements.txt
+streamlit run demo/app.py
+```
+
+Use your own files with `--transcript`, `--stories`, `--attendees`, and `--answer-key` (`none` to skip scoring). A plain `Name: text` transcript also works if you don't have a .vtt.
 
 ## The review workbook
 
@@ -105,6 +124,18 @@ Since I wrote the transcript, I know what the right answers are (`data/answer_ke
 - **2 open questions** (adjunct faculty approvals, cost center vs fund code)
 - **5 traps** it should *not* turn into stories: small talk, a decision that gets reversed a minute later, a consultant's idea the customer turned down, a topic parked for phase 2, and the customer just confirming something that's already in a story
 
+## Second test meeting (`data2/`)
+
+This is also **synthetic**. I wrote the Harborline Transit facilities/fleet workshop transcript and answer key myself before running the pipeline (`scripts/make_data2.py` helped generate the 103-story backlog and VTT shell; the meeting content and expected results are mine). The domain is ServiceNow work orders, not new-hire onboarding, so it is a separate check from `data/`.
+
+One live run with the same prompts as meeting 1 is recorded in `runs/meeting2` (see `runs/meeting2/eval.md` for scores). The answer key includes a **shortlist probe**: the line about the night supervisor signing off before anyone rolls a truck shares few words with the target story title, so BM25 alone should miss it.
+
+```powershell
+python -m m2s run --transcript data2/transcript.vtt --attendees data2/attendees.json --stories data2/stories.xlsx --answer-key data2/answer_key.json --out output/meeting2 --record runs/meeting2
+```
+
+Submissions sent before this meeting was added are unchanged on git tag `submitted-baseline`.
+
 ## Design choices
 
 - **No quote, no change.** The model has to point to an exact line and copy a quote from it, and plain string matching checks it. This is the main guard against made-up requirements, and it's cheap and deterministic.
@@ -129,7 +160,7 @@ Since I wrote the transcript, I know what the right answers are (`data/answer_ke
 
 ## Limits and what I'd do next
 
-- I tested on one synthetic meeting that I wrote myself, with an answer key I also wrote, so it's easier than a real meeting. Next step would be a few real past meetings where consultants already wrote the "right" stories.
+- Both test meetings are synthetic and I wrote the transcripts and answer keys myself (`data/` and `data2/`), so they are still easier than real workshops. Next step would be a few real past meetings where consultants already wrote the "right" stories.
 - Some acceptance criteria still depend on details the meeting didn't settle (like what "out of stock" means for the loaner laptop). Those show up as follow-up questions instead of guesses, but a person still has to answer them.
 - Merging is a judgment call by Claude. If it misses a duplicate, the checker warns and `apply` blocks conflicting updates, but the reviewer still has to reject one.
 - It doesn't handle several meetings over time yet (a later meeting reversing an earlier one).
@@ -147,8 +178,11 @@ m2s/            the pipeline (parse, extract, verify, match, shortlist, propose,
   merge.py      merges proposals that describe the same change (new or update)
   apply.py      writes approved rows only; refuses two approved changes to the same story
 skills/         servicenow-story-writer skill (rules + deterministic checker)
-data/           synthetic transcript, attendees, backlog, answer key
-scripts/        make_data.py (regenerates data/)
-runs/sample/    recorded Claude responses + outputs from the run above
+data/           meeting 1 synthetic transcript, attendees, backlog, answer key
+data2/          meeting 2 (Harborline Transit work orders), same shape
+demo/           optional Streamlit review UI over runs/sample (demo/requirements.txt)
+scripts/        make_data.py, make_data2.py (regenerate synthetic data folders)
+runs/sample/    meeting 1 recorded Claude responses + outputs
+runs/meeting2/  meeting 2 live run outputs + cache
 tests/          tests for the code-only parts + an end-to-end test with a scripted model
 ```
