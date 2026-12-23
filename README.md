@@ -91,12 +91,16 @@ python -m m2s apply output/review.xlsx
 pytest
 ```
 
-**Browser review demo (optional, no API key)** — replays `runs/sample` only:
+**Browser review desk (optional, no API key)** — recorded meeting 1 and meeting 2:
+
+Live: [meeting-to-stories.streamlit.app](https://meeting-to-stories.streamlit.app/)
 
 ```powershell
 pip install -r demo/requirements.txt
 streamlit run demo/app.py
 ```
+
+Open a recorded workshop, review the evidence, then apply approved rows to a session copy. You can also upload a `review.xlsx` that already has Decision values. The hosted app does not call Claude.
 
 Use your own files with `--transcript`, `--stories`, `--attendees`, and `--answer-key` (`none` to skip scoring). A plain `Name: text` transcript also works if you don't have a .vtt.
 
@@ -180,7 +184,7 @@ m2s/            the pipeline (parse, extract, verify, match, shortlist, propose,
 skills/         servicenow-story-writer skill (rules + deterministic checker)
 data/           meeting 1 synthetic transcript, attendees, backlog, answer key
 data2/          meeting 2 (Harborline Transit work orders), same shape
-demo/           optional Streamlit review UI over runs/sample (demo/requirements.txt)
+demo/           Streamlit review desk over recorded runs (demo/requirements.txt)
 scripts/        make_data.py, make_data2.py (regenerate synthetic data folders)
 runs/sample/    meeting 1 recorded Claude responses + outputs
 runs/meeting2/  meeting 2 live run outputs + cache
